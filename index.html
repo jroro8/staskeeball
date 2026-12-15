@@ -72,18 +72,7 @@
   .btn.sec{background:transparent;color:#fff;border:2px solid #fff}
   .btn.dark{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}
 
-  /* skee-ball target art */
-  .target{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:0 auto}
-  .ring{position:absolute;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;font-family:Bungee;color:var(--night);padding-top:6%}
-  .r1{inset:0;background:var(--teal)}
-  .r2{inset:12%;background:var(--yellow)}
-  .r3{inset:24%;background:var(--pink);color:#fff}
-  .r4{inset:36%;background:#fff}
-  .r5{inset:44%;background:var(--night);color:var(--yellow);align-items:center;padding:0;font-size:22px}
-  .ring span{font-size:clamp(14px,2.4vw,20px)}
-  .ball{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d4f5 40%,#8c84c4);bottom:-4%;left:-2%;animation:roll 3.2s ease-in-out infinite;box-shadow:0 8px 18px rgba(0,0,0,.4)}
-  @keyframes roll{0%{transform:translate(0,0)}55%{transform:translate(260%,-420%)}70%,100%{transform:translate(260%,-420%) scale(.0);opacity:0}}
-  @media (prefers-reduced-motion:reduce){.ball{animation:none}}
+  
 
   section{padding:84px 0}
   h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
@@ -135,6 +124,26 @@
   .map{border-radius:18px;overflow:hidden;min-height:340px}
   .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
   @media(max-width:760px){.where{grid-template-columns:1fr}}
+
+  /* skee-ball lane */
+  .target{width:100%;max-width:360px;margin:0 auto}
+  .target svg{width:100%;height:auto;display:block;overflow:visible}
+  .target .lbl{font-family:Bungee,Impact,sans-serif;font-size:13px;text-anchor:middle;fill:#120c2e}
+  .target .pop{font-family:Bungee,Impact,sans-serif;font-size:28px;text-anchor:middle;fill:#ffd23f;opacity:0;animation:pop 3.6s ease-out infinite}
+  .target .ball{animation:skee 3.6s infinite}
+  .target .hole{animation:flash 3.6s infinite}
+  @keyframes skee{
+    0%{transform:translate(200px,470px) scale(1);opacity:1;animation-timing-function:ease-in}
+    8%{transform:translate(200px,470px) scale(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+    44%{transform:translate(200px,238px) scale(.5);animation-timing-function:ease-out}
+    56%{transform:translate(200px,112px) scale(.42);animation-timing-function:ease-in}
+    64%{transform:translate(200px,138px) scale(.38);opacity:1;animation-timing-function:ease-in}
+    70%{transform:translate(200px,146px) scale(.05);opacity:0}
+    100%{transform:translate(200px,146px) scale(.05);opacity:0}
+  }
+  @keyframes pop{0%,66%{opacity:0;transform:translateY(8px)}74%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-10px)}}
+  @keyframes flash{0%,64%,82%,100%{fill:#05030f}68%,76%{fill:#ffd23f}}
+  @media (prefers-reduced-motion:reduce){.target .ball,.target .pop,.target .hole{animation:none}.target .ball{transform:translate(200px,470px)}}
 </style>
 </head>
 <body>
@@ -163,12 +172,43 @@
       </div>
     </div>
     <div class="target" aria-hidden="true">
-      <div class="ring r1"><span>10</span></div>
-      <div class="ring r2"><span>20</span></div>
-      <div class="ring r3"><span>30</span></div>
-      <div class="ring r4"><span>40</span></div>
-      <div class="ring r5">100</div>
-      <div class="ball"></div>
+      <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="laneG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1d66"/><stop offset="1" stop-color="#4a33a8"/>
+          </linearGradient>
+          <radialGradient id="ballG" cx=".35" cy=".3" r=".75">
+            <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ddd8f7"/><stop offset="1" stop-color="#7d74b8"/>
+          </radialGradient>
+        </defs>
+        <!-- cabinet back -->
+        <rect x="52" y="14" width="296" height="200" rx="22" fill="#120c2e" stroke="#ffd23f" stroke-width="4"/>
+        <!-- 100 pockets -->
+        <ellipse cx="96" cy="52" rx="17" ry="10" fill="#ff3d8b"/><ellipse cx="96" cy="54" rx="10" ry="5.5" fill="#05030f"/>
+        <ellipse cx="304" cy="52" rx="17" ry="10" fill="#ff3d8b"/><ellipse cx="304" cy="54" rx="10" ry="5.5" fill="#05030f"/>
+        <text x="96" y="34" class="lbl" style="fill:#ff3d8b">100</text><text x="304" y="34" class="lbl" style="fill:#ff3d8b">100</text>
+        <!-- rings, seen at an angle -->
+        <ellipse cx="200" cy="128" rx="118" ry="66" fill="#1fd1c1"/>
+        <ellipse cx="200" cy="132" rx="92" ry="51" fill="#ffd23f"/>
+        <ellipse cx="200" cy="136" rx="66" ry="37" fill="#ff3d8b"/>
+        <ellipse cx="200" cy="139" rx="42" ry="24" fill="#fff8ec"/>
+        <ellipse cx="200" cy="141" rx="20" ry="11" fill="#05030f" class="hole"/>
+        <text x="200" y="76" class="lbl">10</text>
+        <text x="200" y="95" class="lbl">20</text>
+        <text x="200" y="112" class="lbl" style="fill:#fff">30</text>
+        <text x="200" y="127" class="lbl">40</text>
+        <!-- lane -->
+        <polygon points="138,214 262,214 356,520 44,520" fill="url(#laneG)"/>
+        <polygon points="138,214 150,214 64,520 44,520" fill="#ff3d8b"/>
+        <polygon points="250,214 262,214 356,520 336,520" fill="#ff3d8b"/>
+        <path d="M184 226 L168 520 M216 226 L232 520" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+        <!-- ramp hump -->
+        <path d="M146 232 Q200 214 254 232 L258 246 Q200 230 142 246 Z" fill="#1fd1c1"/>
+        <!-- score pop -->
+        <text x="200" y="47" class="pop">+50</text>
+        <!-- ball -->
+        <g class="ball"><circle r="26" fill="url(#ballG)"/></g>
+      </svg>
     </div>
   </div>
 </header>
