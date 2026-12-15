@@ -188,30 +188,16 @@
   @media(max-width:760px){#cause .grid{grid-template-columns:1fr}#cause .org+.org{border-left:0;border-top:var(--line)}}
 
   /* venue */
-  #where .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
-  @media(max-width:900px){#where .layout{grid-template-columns:1fr;gap:44px}#where .poster-info{order:-1}}
-  .photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:18px}
-  .snap{position:relative;background:#fff;padding:10px 10px 0;border:2px solid var(--ink);box-shadow:var(--hard)}
-  .snap .frame{position:relative;overflow:hidden;background:var(--night);aspect-ratio:4/3}
-  .snap.tall{grid-row:span 2}
-  .snap.tall .frame{aspect-ratio:3/4.4}
-  .snap:nth-child(1){transform:rotate(-1.6deg)}
-  .snap:nth-child(2){transform:rotate(1.8deg);margin-top:10px}
-  .snap:nth-child(3){transform:rotate(-.8deg)}
-  .snap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.18) saturate(1.12) brightness(1.04)}
-  .snap .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 45%,rgba(5,3,15,.55) 100%)}
-  .snap .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;color:var(--cream);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
-    background-color:var(--purple);background-image:radial-gradient(rgba(255,210,63,.35) 1.4px,transparent 2px);background-size:8px 8px}
-  .snap .ph b{font-family:Bungee;font-size:22px;font-weight:400;letter-spacing:0;color:var(--yellow)}
-  .snap figcaption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:8px 2px 10px;color:#4d4673}
+  #where .layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:stretch}
+  @media(max-width:900px){#where .layout{grid-template-columns:1fr;gap:44px}.map{min-height:300px}}
   .poster-info .date{font-family:Bungee;font-size:clamp(30px,4vw,44px);line-height:1;margin:6px 0 4px}
   .poster-info .time{font-family:Bungee;font-size:22px;color:var(--pink);text-shadow:2px 2px 0 var(--ink);margin-bottom:26px}
   .addr{border-top:var(--line);border-bottom:var(--line);padding:18px 0;margin-bottom:26px;font-size:18px}
   .addr strong{display:block;font-size:20px}
   .q{margin-top:26px;font-size:16px}
   .q a{font-weight:800}
-  .map{margin-top:56px;border:var(--line);box-shadow:var(--hard);height:300px;background:var(--purple)}
-  .map iframe{width:100%;height:100%;border:0;display:block}
+  .map{border:var(--line);box-shadow:var(--hard);min-height:380px;background:var(--purple)}
+  .map iframe{width:100%;height:100%;min-height:inherit;border:0;display:block}
 
   /* final cta */
   .cta{background:var(--yellow);border-top:var(--line);text-align:center;padding:84px 0 90px}
@@ -263,10 +249,365 @@
       <span class="tag" aria-hidden="true">Warm up here &rarr;</span>
       <div class="cabinet-frame">
         <div class="target">
-          <iframe
-            src="/sta-skeeball-game.html"
-            title="Play Skee-Ball">
-          </iframe>
+          <iframe title="Play Skee-Ball" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;STA Skee-Ball | Play the mini-game&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:#fff8ec;font-family:system-ui,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,sans-serif}
+body{display:flex;justify-content:center}
+.game{width:100%;max-width:400px;margin:0 auto;padding:0 6px 8px;isolation:isolate}
+.board{position:relative}
+#lane{width:100%;height:auto;display:block;user-select:none;touch-action:pan-y}
+#swipe-zone{touch-action:none;cursor:grab}
+#swipe-zone:active{cursor:grabbing}
+#lane text{font-family:Impact,&#x27;Arial Black&#x27;,system-ui,sans-serif;font-weight:900;text-anchor:middle;letter-spacing:.7px}
+#lane .sb-n{font-family:ui-monospace,Consolas,monospace;font-weight:900;letter-spacing:3px}
+#lane .sb-label{font-family:Arial,sans-serif;font-size:10px;letter-spacing:0}
+#lane .sb-bulbA,#lane .sb-bulbB,#lane .sb-bulbC{animation:bulb 1.8s steps(1,end) infinite}
+#lane .sb-bulbB{animation-delay:.6s}#lane .sb-bulbC{animation-delay:1.2s}
+@keyframes bulb{0%,68%{opacity:1}69%,100%{opacity:.35}}
+#impact.hit{animation:hit .55s ease-out both}
+#score-pop.hit{animation:pop .8s ease-out both}
+@keyframes hit{0%{opacity:1}100%{opacity:0}}
+@keyframes pop{0%{opacity:1;transform:translateY(0)}58%{opacity:1;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-24px)}}
+.controls{margin:-7px 12px 0;padding:10px 12px 11px;border:1px solid #544287;border-radius:14px;background:#1b123d}
+.stats{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;color:#f8e9ff;font-size:11px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+.ball-count{display:flex;align-items:center;gap:4px}
+.ball-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffd23f;box-shadow:inset 0 -2px 0 #b77739}
+.ball-dot.used{background:#49396c;box-shadow:none}
+.control-row{display:grid;grid-template-columns:48px 1fr 34px;gap:8px;align-items:center;margin:7px 0;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.control-row output{text-align:right;color:#ffd23f;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:0;accent-color:#1fd1c1;cursor:pointer;height:24px;min-width:0}
+.meter{height:12px;border-radius:30px;overflow:hidden;position:relative;background:#3c2d60;border:1px solid #7963ac}
+.meter-fill{height:100%;width:50%;background:linear-gradient(90deg,#1fd1c1,#ffd23f 56%,#ff3d8b);border-radius:20px;transition:none}
+.meter-target{position:absolute;top:0;bottom:0;width:2px;background:#fff8ec;opacity:.8;left:50%}
+.actions{display:flex;gap:8px;margin-top:10px}
+button{font:inherit;font-weight:900;font-size:13px;border-radius:999px;cursor:pointer;padding:11px 14px;min-height:42px}
+#roll{flex:1;background:#ff3d8b;color:#fff;border:0;box-shadow:0 3px 0 #af2465}
+#roll:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #af2465}
+#reset{background:transparent;color:#fff8ec;border:1px solid #a68dc8;padding:8px 13px}
+button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}
+#status{min-height:32px;margin:10px 4px 0;color:#f0e8ff;text-align:center;font-size:12px;line-height:1.35}
+#status strong{color:#ffd23f}
+#register{display:block;text-align:center;font-size:12px;font-weight:800;color:#ffd23f;padding:3px 0 0}
+#register[hidden]{display:none}
+@media(max-width:320px){.controls{margin:-3px 4px 0;padding:8px}.control-row{grid-template-columns:43px 1fr 30px;gap:5px}.stats{font-size:10px}button{padding:10px}}
+@media(prefers-reduced-motion:reduce){#lane .sb-bulbA,#lane .sb-bulbB,#lane .sb-bulbC{animation:none}#impact.hit,#score-pop.hit{animation:none;opacity:1}button:active{transform:none!important}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;section class=&quot;game&quot; aria-label=&quot;Play Skee-Ball for a Cause&quot;&gt;
+&lt;div class=&quot;board&quot;&gt;
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 520&quot; id=&quot;lane&quot; role=&quot;img&quot; aria-labelledby=&quot;title desc&quot;&gt;
+&lt;title id=&quot;title&quot;&gt;Retro Skee-Ball arcade lane&lt;/title&gt;
+&lt;desc id=&quot;desc&quot;&gt;An arcade Skee-Ball lane. Use the aim and power controls below, or swipe upward on the lane to roll.&lt;/desc&gt;
+&lt;defs&gt;
+  &lt;linearGradient id=&quot;cab&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#382776&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#181137&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;bed&quot; x1=&quot;0&quot; y1=&quot;1&quot; x2=&quot;0&quot; y2=&quot;0&quot;&gt;&lt;stop stop-color=&quot;#c9783e&quot;/&gt;&lt;stop offset=&quot;.5&quot; stop-color=&quot;#f0b35a&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#ffda89&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;rail&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#ff70a8&quot;/&gt;&lt;stop offset=&quot;.38&quot; stop-color=&quot;#ff3d8b&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b91b63&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;face&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#2e205b&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#170e39&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;radialGradient id=&quot;ball&quot; cx=&quot;.32&quot; cy=&quot;.24&quot; r=&quot;.78&quot;&gt;&lt;stop stop-color=&quot;#fffbe9&quot;/&gt;&lt;stop offset=&quot;.48&quot; stop-color=&quot;#ffd59b&quot;/&gt;&lt;stop offset=&quot;.82&quot; stop-color=&quot;#d38e51&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#a95a39&quot;/&gt;&lt;/radialGradient&gt;
+  &lt;radialGradient id=&quot;floor&quot;&gt;&lt;stop stop-color=&quot;#100922&quot; stop-opacity=&quot;.7&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#100922&quot; stop-opacity=&quot;0&quot;/&gt;&lt;/radialGradient&gt;
+  &lt;linearGradient id=&quot;ramp&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#fff0bb&quot;/&gt;&lt;stop offset=&quot;.55&quot; stop-color=&quot;#e8a256&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b66c38&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;linearGradient id=&quot;yellow&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&lt;stop stop-color=&quot;#fff08c&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#ffd23f&quot;/&gt;&lt;/linearGradient&gt;
+  &lt;filter id=&quot;glow&quot; x=&quot;-60%&quot; y=&quot;-80%&quot; width=&quot;220%&quot; height=&quot;260%&quot;&gt;&lt;feGaussianBlur stdDeviation=&quot;3&quot; result=&quot;b&quot;/&gt;&lt;feMerge&gt;&lt;feMergeNode in=&quot;b&quot;/&gt;&lt;feMergeNode in=&quot;SourceGraphic&quot;/&gt;&lt;/feMerge&gt;&lt;/filter&gt;
+  &lt;filter id=&quot;drop&quot; x=&quot;-20%&quot; y=&quot;-20%&quot; width=&quot;140%&quot; height=&quot;145%&quot;&gt;&lt;feDropShadow dx=&quot;0&quot; dy=&quot;7&quot; stdDeviation=&quot;7&quot; flood-color=&quot;#100922&quot; flood-opacity=&quot;.55&quot;/&gt;&lt;/filter&gt;
+  &lt;clipPath id=&quot;woodclip&quot;&gt;&lt;path d=&quot;M146 221H254L330 455H70Z&quot;/&gt;&lt;/clipPath&gt;
+&lt;/defs&gt;
+
+&lt;!-- cabinet silhouette and grounding --&gt;
+&lt;ellipse cx=&quot;200&quot; cy=&quot;493&quot; rx=&quot;180&quot; ry=&quot;22&quot; fill=&quot;url(#floor)&quot;/&gt;
+&lt;g filter=&quot;url(#drop)&quot;&gt;
+  &lt;!-- lower cabinet and front fascia --&gt;
+  &lt;path d=&quot;M128 208H272L357 452V477Q357 492 341 492H59Q43 492 43 477V452Z&quot; fill=&quot;#110c2b&quot; stroke=&quot;#7962bb&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;path d=&quot;M43 450H357V476Q357 488 344 488H56Q43 488 43 476Z&quot; fill=&quot;url(#face)&quot; stroke=&quot;#e63282&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M56 462H344&quot; stroke=&quot;#ff79b0&quot; stroke-width=&quot;1.5&quot; opacity=&quot;.65&quot;/&gt;
+  &lt;path d=&quot;M136 473H264&quot; stroke=&quot;#1fd1c1&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;circle cx=&quot;68&quot; cy=&quot;469&quot; r=&quot;3&quot; fill=&quot;#ffd23f&quot;/&gt;&lt;circle cx=&quot;332&quot; cy=&quot;469&quot; r=&quot;3&quot; fill=&quot;#ffd23f&quot;/&gt;
+  &lt;!-- backbox with rounded crown --&gt;
+  &lt;path d=&quot;M72 44Q72 15 101 15H299Q328 15 328 44V209L273 237H127L72 209Z&quot; fill=&quot;url(#cab)&quot; stroke=&quot;#ffd23f&quot; stroke-width=&quot;3&quot;/&gt;
+  &lt;path d=&quot;M84 47Q84 27 104 27H296Q316 27 316 47V203L268 224H132L84 203Z&quot; fill=&quot;#171031&quot; stroke=&quot;#9678ef&quot; stroke-width=&quot;1.5&quot;/&gt;
+  &lt;!-- upper marquee --&gt;
+  &lt;rect x=&quot;93&quot; y=&quot;35&quot; width=&quot;214&quot; height=&quot;53&quot; rx=&quot;10&quot; fill=&quot;#100a25&quot; stroke=&quot;#f8c63f&quot; stroke-width=&quot;1.5&quot;/&gt;
+  &lt;text x=&quot;200&quot; y=&quot;48&quot; font-size=&quot;9&quot; fill=&quot;#ffd23f&quot; letter-spacing=&quot;2&quot;&gt;SCORE&lt;/text&gt;
+  &lt;text x=&quot;200&quot; y=&quot;76&quot; class=&quot;sb-n&quot; font-size=&quot;27&quot; fill=&quot;#49390d&quot;&gt;888&lt;/text&gt;
+  &lt;g fill=&quot;#ffd23f&quot; filter=&quot;url(#glow)&quot; font-size=&quot;27&quot;&gt;
+    &lt;text x=&quot;200&quot; y=&quot;76&quot; class=&quot;sb-n&quot; id=&quot;score&quot;&gt;000&lt;/text&gt;
+  &lt;/g&gt;
+  &lt;g fill=&quot;#ff3d8b&quot;&gt;&lt;circle class=&quot;sb-bulbA&quot; cx=&quot;106&quot; cy=&quot;49&quot; r=&quot;3&quot;/&gt;&lt;circle class=&quot;sb-bulbB&quot; cx=&quot;106&quot; cy=&quot;61&quot; r=&quot;3&quot;/&gt;&lt;circle class=&quot;sb-bulbC&quot; cx=&quot;106&quot; cy=&quot;73&quot; r=&quot;3&quot;/&gt;&lt;circle class=&quot;sb-bulbC&quot; cx=&quot;294&quot; cy=&quot;49&quot; r=&quot;3&quot;/&gt;&lt;circle class=&quot;sb-bulbB&quot; cx=&quot;294&quot; cy=&quot;61&quot; r=&quot;3&quot;/&gt;&lt;circle class=&quot;sb-bulbA&quot; cx=&quot;294&quot; cy=&quot;73&quot; r=&quot;3&quot;/&gt;&lt;/g&gt;
+  &lt;!-- scoring deck --&gt;
+  &lt;path d=&quot;M89 94H311L297 203Q296 211 284 215H116Q104 211 103 203Z&quot; fill=&quot;#eaaa50&quot; stroke=&quot;#af672e&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;path d=&quot;M97 99H303L290 199Q289 205 282 207H118Q111 205 110 199Z&quot; fill=&quot;#f9d486&quot; stroke=&quot;#fff0b4&quot; stroke-width=&quot;1.5&quot;/&gt;
+  &lt;!-- corners: 100-point cups --&gt;
+  &lt;g&gt;
+    &lt;ellipse cx=&quot;125&quot; cy=&quot;122&quot; rx=&quot;18&quot; ry=&quot;12&quot; fill=&quot;#ac285e&quot;/&gt;
+    &lt;ellipse cx=&quot;125&quot; cy=&quot;119&quot; rx=&quot;18&quot; ry=&quot;12&quot; fill=&quot;#ff3d8b&quot; stroke=&quot;#fe93be&quot; stroke-width=&quot;1.4&quot;/&gt;
+    &lt;ellipse cx=&quot;125&quot; cy=&quot;120&quot; rx=&quot;11&quot; ry=&quot;7&quot; fill=&quot;#160e36&quot; stroke=&quot;#8c245b&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;ellipse cx=&quot;275&quot; cy=&quot;122&quot; rx=&quot;18&quot; ry=&quot;12&quot; fill=&quot;#ac285e&quot;/&gt;
+    &lt;ellipse cx=&quot;275&quot; cy=&quot;119&quot; rx=&quot;18&quot; ry=&quot;12&quot; fill=&quot;#ff3d8b&quot; stroke=&quot;#fe93be&quot; stroke-width=&quot;1.4&quot;/&gt;
+    &lt;ellipse cx=&quot;275&quot; cy=&quot;120&quot; rx=&quot;11&quot; ry=&quot;7&quot; fill=&quot;#160e36&quot; stroke=&quot;#8c245b&quot; stroke-width=&quot;2&quot;/&gt;
+    &lt;text class=&quot;sb-label&quot; x=&quot;125&quot; y=&quot;105&quot; fill=&quot;#8f1857&quot;&gt;100&lt;/text&gt;
+    &lt;text class=&quot;sb-label&quot; x=&quot;275&quot; y=&quot;105&quot; fill=&quot;#8f1857&quot;&gt;100&lt;/text&gt;
+  &lt;/g&gt;
+  &lt;!-- raised scoring rims, offset depth --&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;161&quot; rx=&quot;83&quot; ry=&quot;45&quot; fill=&quot;#298c91&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;157&quot; rx=&quot;83&quot; ry=&quot;45&quot; fill=&quot;#1fd1c1&quot; stroke=&quot;#b9fff4&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;160&quot; rx=&quot;63&quot; ry=&quot;34&quot; fill=&quot;#bc852b&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;156&quot; rx=&quot;63&quot; ry=&quot;34&quot; fill=&quot;url(#yellow)&quot; stroke=&quot;#fff2ac&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;158&quot; rx=&quot;44&quot; ry=&quot;24&quot; fill=&quot;#c32773&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;154&quot; rx=&quot;44&quot; ry=&quot;24&quot; fill=&quot;#ff3d8b&quot; stroke=&quot;#ff99c7&quot; stroke-width=&quot;1.4&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;157&quot; rx=&quot;26&quot; ry=&quot;15&quot; fill=&quot;#bb8c5a&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;154&quot; rx=&quot;26&quot; ry=&quot;15&quot; fill=&quot;#fff8ec&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.2&quot;/&gt;
+  &lt;ellipse cx=&quot;200&quot; cy=&quot;153&quot; rx=&quot;13&quot; ry=&quot;8&quot; fill=&quot;#170d34&quot; stroke=&quot;#8d755b&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;g class=&quot;sb-label&quot; fill=&quot;#1f1537&quot;&gt;
+    &lt;text x=&quot;200&quot; y=&quot;120&quot;&gt;10&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;131&quot;&gt;20&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;176&quot; fill=&quot;#fff8ec&quot; font-size=&quot;8&quot;&gt;30&lt;/text&gt;
+    &lt;text x=&quot;200&quot; y=&quot;168&quot; font-size=&quot;7&quot;&gt;40&lt;/text&gt;&lt;text x=&quot;200&quot; y=&quot;156&quot; font-size=&quot;7&quot; fill=&quot;#fff8ec&quot;&gt;50&lt;/text&gt;
+  &lt;/g&gt;
+  &lt;!-- lane base and side gutters --&gt;
+  &lt;path d=&quot;M127 210H273L350 452H50Z&quot; fill=&quot;#14102e&quot; stroke=&quot;#65479c&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;path d=&quot;M146 221H254L330 455H70Z&quot; fill=&quot;url(#bed)&quot; stroke=&quot;#ffd38c&quot; stroke-width=&quot;2&quot;/&gt;
+  &lt;g clip-path=&quot;url(#woodclip)&quot; stroke=&quot;#945a34&quot; stroke-width=&quot;.9&quot; opacity=&quot;.36&quot;&gt;
+    &lt;path d=&quot;M154 217L96 463M170 217L126 463M185 217L161 463M200 217V463M215 217L239 463M230 217L274 463M246 217L304 463&quot;/&gt;
+    &lt;path d=&quot;M120 279H280M100 330H301M81 399H320&quot; opacity=&quot;.4&quot;/&gt;
+  &lt;/g&gt;
+  &lt;!-- curved launch ramp --&gt;
+  &lt;path d=&quot;M146 221Q200 209 254 221L266 254Q200 235 134 254Z&quot; fill=&quot;url(#ramp)&quot; stroke=&quot;#fae3ab&quot; stroke-width=&quot;1.8&quot;/&gt;
+  &lt;path d=&quot;M139 238Q200 223 261 238&quot; fill=&quot;none&quot; stroke=&quot;#b36d3e&quot; stroke-width=&quot;2&quot; opacity=&quot;.55&quot;/&gt;
+  &lt;path d=&quot;M134 255Q200 238 266 255&quot; fill=&quot;none&quot; stroke=&quot;#fff0bb&quot; stroke-width=&quot;2&quot; opacity=&quot;.8&quot;/&gt;
+  &lt;!-- sculpted side rails --&gt;
+  &lt;path d=&quot;M127 207L143 219L70 455L43 452Z&quot; fill=&quot;url(#rail)&quot; stroke=&quot;#7c205c&quot; stroke-width=&quot;1.8&quot;/&gt;
+  &lt;path d=&quot;M273 207L257 219L330 455L357 452Z&quot; fill=&quot;url(#rail)&quot; stroke=&quot;#7c205c&quot; stroke-width=&quot;1.8&quot;/&gt;
+  &lt;path d=&quot;M129 215L55 447M271 215L345 447&quot; fill=&quot;none&quot; stroke=&quot;#ff93be&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;/&gt;
+  &lt;path d=&quot;M143 220L70 452M257 220L330 452&quot; fill=&quot;none&quot; stroke=&quot;#1fd1c1&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; filter=&quot;url(#glow)&quot;/&gt;
+  &lt;!-- start mark and arrow --&gt;
+  &lt;path d=&quot;M180 407H220M190 392L200 381L210 392&quot; stroke=&quot;#9c5a31&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; fill=&quot;none&quot; opacity=&quot;.45&quot;/&gt;
+&lt;/g&gt;
+
+&lt;!-- aim indicator, ball shadow, ball and impact effects --&gt;
+&lt;path id=&quot;aim-guide&quot; d=&quot;M200 412Q200 350 200 266&quot; fill=&quot;none&quot; stroke=&quot;#fff8ec&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-dasharray=&quot;3 9&quot; opacity=&quot;.72&quot;/&gt;
+&lt;g id=&quot;aim-arrow&quot; transform=&quot;translate(200 266)&quot;&gt;&lt;path d=&quot;M-5 7L0 0L5 7&quot; fill=&quot;none&quot; stroke=&quot;#fff8ec&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/g&gt;
+&lt;ellipse id=&quot;shadow&quot; cx=&quot;200&quot; cy=&quot;450&quot; rx=&quot;19&quot; ry=&quot;6&quot; fill=&quot;#51331f&quot; opacity=&quot;.65&quot;/&gt;
+&lt;g id=&quot;game-ball&quot; transform=&quot;translate(200 436)&quot;&gt;
+  &lt;circle r=&quot;17&quot; fill=&quot;url(#ball)&quot; stroke=&quot;#b56d42&quot; stroke-width=&quot;.8&quot;/&gt;
+  &lt;g id=&quot;ball-spin&quot; fill=&quot;none&quot; stroke=&quot;#a9693e&quot; stroke-width=&quot;.85&quot; opacity=&quot;.45&quot;&gt;&lt;path d=&quot;M-13 -8Q2 -16 13 1M-15 2Q-1 13 13 8M-6 -15Q-10 -1 5 15&quot;/&gt;&lt;/g&gt;
+  &lt;ellipse cx=&quot;-5.5&quot; cy=&quot;-7&quot; rx=&quot;5&quot; ry=&quot;2.8&quot; fill=&quot;#fff9d8&quot; opacity=&quot;.69&quot; transform=&quot;rotate(-24 -5.5 -7)&quot;/&gt;
+&lt;/g&gt;
+&lt;g id=&quot;impact&quot; opacity=&quot;0&quot; pointer-events=&quot;none&quot;&gt;
+  &lt;ellipse rx=&quot;21&quot; ry=&quot;12&quot; fill=&quot;none&quot; stroke=&quot;#fff5a2&quot; stroke-width=&quot;3.5&quot; filter=&quot;url(#glow)&quot;/&gt;
+  &lt;g stroke=&quot;#ffd23f&quot; stroke-width=&quot;3&quot; stroke-linecap=&quot;round&quot;&gt;&lt;path d=&quot;M-21 -13L-31 -21M21 -13L31 -21M0 -20V-30M-27 6L-37 11M27 6L37 11&quot;/&gt;&lt;/g&gt;
+&lt;/g&gt;
+&lt;text id=&quot;score-pop&quot; x=&quot;200&quot; y=&quot;151&quot; opacity=&quot;0&quot; font-size=&quot;29&quot; fill=&quot;#ffd23f&quot; stroke=&quot;#191033&quot; stroke-width=&quot;6&quot; paint-order=&quot;stroke&quot; pointer-events=&quot;none&quot;&gt;+50&lt;/text&gt;
+&lt;rect id=&quot;swipe-zone&quot; x=&quot;40&quot; y=&quot;260&quot; width=&quot;320&quot; height=&quot;220&quot; fill=&quot;transparent&quot; pointer-events=&quot;all&quot;/&gt;
+&lt;/svg&gt;
+&lt;/div&gt;
+&lt;div class=&quot;controls&quot;&gt;
+  &lt;div class=&quot;stats&quot;&gt;
+    &lt;span class=&quot;ball-count&quot; aria-label=&quot;5 balls remaining&quot; id=&quot;balls&quot;&gt;&lt;span&gt;5 balls&lt;/span&gt;&lt;i class=&quot;ball-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ball-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ball-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ball-dot&quot;&gt;&lt;/i&gt;&lt;i class=&quot;ball-dot&quot;&gt;&lt;/i&gt;&lt;/span&gt;
+    &lt;span&gt;BEST &lt;span id=&quot;best&quot;&gt;0&lt;/span&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;control-row&quot;&gt;&lt;label for=&quot;aim&quot;&gt;Aim&lt;/label&gt;&lt;input id=&quot;aim&quot; type=&quot;range&quot; min=&quot;-100&quot; max=&quot;100&quot; value=&quot;0&quot; step=&quot;1&quot; aria-label=&quot;Aim left or right&quot;&gt;&lt;output id=&quot;aim-value&quot; for=&quot;aim&quot;&gt;C&lt;/output&gt;&lt;/div&gt;
+  &lt;div class=&quot;control-row&quot;&gt;&lt;span id=&quot;power-label&quot;&gt;Power&lt;/span&gt;&lt;div id=&quot;meter&quot; class=&quot;meter&quot; role=&quot;meter&quot; aria-labelledby=&quot;power-label&quot; aria-valuemin=&quot;0&quot; aria-valuemax=&quot;100&quot; aria-valuenow=&quot;50&quot;&gt;&lt;div id=&quot;power-fill&quot; class=&quot;meter-fill&quot;&gt;&lt;/div&gt;&lt;div class=&quot;meter-target&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;output id=&quot;power-value&quot; aria-hidden=&quot;true&quot;&gt;50%&lt;/output&gt;&lt;/div&gt;
+  &lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;roll&quot; type=&quot;button&quot;&gt;Set power&lt;/button&gt;&lt;button id=&quot;reset&quot; type=&quot;button&quot; aria-label=&quot;Reset game&quot;&gt;Reset&lt;/button&gt;&lt;/div&gt;
+  &lt;div id=&quot;status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;Aim &amp;amp; tap Set power, then tap Roll!&lt;br&gt;Or swipe up on the lane.&lt;/div&gt;
+  &lt;a id=&quot;register&quot; href=&quot;https://www.staskeeball.com/#tickets&quot; target=&quot;_parent&quot; hidden&gt;Play in person · Register for the fundraiser&lt;/a&gt;
+&lt;/div&gt;
+&lt;/section&gt;
+&lt;script&gt;
+(() =&gt; {
+&#x27;use strict&#x27;;
+const $ = id =&gt; document.getElementById(id);
+if(window.top===window.self){document.documentElement.style.background=&#x27;radial-gradient(ellipse at 70% 15%,#392380,#170f30 80%)&#x27;;document.documentElement.style.minHeight=&#x27;100%&#x27;;}
+const lane=$(&#x27;lane&#x27;), ball=$(&#x27;game-ball&#x27;), spin=$(&#x27;ball-spin&#x27;), shadow=$(&#x27;shadow&#x27;), aim=$(&#x27;aim&#x27;),
+roll=$(&#x27;roll&#x27;), reset=$(&#x27;reset&#x27;), status=$(&#x27;status&#x27;), meter=$(&#x27;meter&#x27;), powerFill=$(&#x27;power-fill&#x27;),
+powerVal=$(&#x27;power-value&#x27;), scoreEl=$(&#x27;score&#x27;), ballsEl=$(&#x27;balls&#x27;), bestEl=$(&#x27;best&#x27;), impact=$(&#x27;impact&#x27;), pop=$(&#x27;score-pop&#x27;);
+const limit=(x,a,b)=&gt;Math.min(b,Math.max(a,x));
+const mix=(a,b,t)=&gt;a+(b-a)*t;
+const reduced=window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+const totalBalls=5;
+let points=0, left=totalBalls, best=0, power=50, phase=&#x27;ready&#x27;, raf=0, delayId=0, generation=0, gesture=null;
+try{best=Math.max(0,Number(localStorage.getItem(&#x27;sta-skeeball-best-v1&#x27;))||0)}catch{}
+bestEl.textContent=best;
+
+function landing(a,p){
+  // Horizontal aim sets angle. Vertical power determines travel up the sloped target.
+  return {x:200+limit(a,-100,100)*.84,y:207-limit(p,0,100)*1.08};
+}
+function ellipse(x,y,cx,cy,rx,ry){return ((x-cx)/rx)**2+((y-cy)/ry)**2&lt;=1}
+function valueAt(x,y,p){
+  if(p&lt;13||y&lt;99||y&gt;207||x&lt;104||x&gt;296)return 0;
+  if(ellipse(x,y,125,120,15,9)||ellipse(x,y,275,120,15,9))return 100;
+  for(const [value,rx,ry,cy] of [[50,13,8,153],[40,26,15,154],[30,44,24,154],[20,63,34,156],[10,83,45,157]]) {
+    if(ellipse(x,y,200,cy,rx,ry))return value;
+  }
+  return 0;
+}
+function powerUI(n){
+  power=limit(n,0,100);
+  const rounded=Math.round(power);
+  powerFill.style.width=rounded+&#x27;%&#x27;; powerVal.textContent=rounded+&#x27;%&#x27;;
+  meter.setAttribute(&#x27;aria-valuenow&#x27;,String(rounded));
+}
+function aimUI(){
+  const a=Number(aim.value), x=200+a*.37;
+  $(&#x27;aim-value&#x27;).textContent=a===0?&#x27;C&#x27;:Math.abs(a)+(a&lt;0?&#x27;L&#x27;:&#x27;R&#x27;);
+  aim.setAttribute(&#x27;aria-valuetext&#x27;,a===0?&#x27;Center&#x27;:Math.abs(a)+(a&lt;0?&#x27; left&#x27;:&#x27; right&#x27;));
+  $(&#x27;aim-guide&#x27;).setAttribute(&#x27;d&#x27;,&#x27;M200 412Q&#x27;+(200+a*.16)+&#x27; 350 &#x27;+x+&#x27; 266&#x27;);
+  $(&#x27;aim-arrow&#x27;).setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+x+&#x27; 266) rotate(&#x27;+(a*.22)+&#x27;)&#x27;);
+}
+function stats(){
+  scoreEl.textContent=String(points).padStart(3,&#x27;0&#x27;);
+  ballsEl.firstElementChild.textContent=left+&#x27; ball&#x27;+(left!==1?&#x27;s&#x27;:&#x27;&#x27;);
+  ballsEl.setAttribute(&#x27;aria-label&#x27;,left+&#x27; balls remaining&#x27;);
+  [...ballsEl.querySelectorAll(&#x27;.ball-dot&#x27;)].forEach((e,i)=&gt;e.classList.toggle(&#x27;used&#x27;,i&gt;=left));
+  bestEl.textContent=best;
+}
+function setPhase(next){
+  phase=next;
+  roll.disabled=next===&#x27;rolling&#x27;; aim.disabled=next===&#x27;rolling&#x27;||next===&#x27;end&#x27;;
+  roll.textContent=next===&#x27;aiming&#x27;?&#x27;Roll!&#x27;:next===&#x27;rolling&#x27;?&#x27;Rolling…&#x27;:next===&#x27;end&#x27;?&#x27;Play again&#x27;:&#x27;Set power&#x27;;
+  $(&#x27;aim-guide&#x27;).setAttribute(&#x27;opacity&#x27;,next===&#x27;rolling&#x27;||next===&#x27;end&#x27;?&#x27;0&#x27;:&#x27;.72&#x27;);
+  $(&#x27;aim-arrow&#x27;).setAttribute(&#x27;opacity&#x27;,next===&#x27;rolling&#x27;||next===&#x27;end&#x27;?&#x27;0&#x27;:&#x27;1&#x27;);
+}
+function drawBall(x,y,s=1,alpha=1,rotation=0){
+  ball.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+x+&#x27; &#x27;+y+&#x27;) scale(&#x27;+s+&#x27;)&#x27;);
+  ball.setAttribute(&#x27;opacity&#x27;,alpha);
+  spin.setAttribute(&#x27;transform&#x27;,&#x27;rotate(&#x27;+rotation+&#x27;)&#x27;);
+}
+function homeBall(){
+  drawBall(200,436);shadow.setAttribute(&#x27;cx&#x27;,200);shadow.setAttribute(&#x27;cy&#x27;,450);
+  shadow.setAttribute(&#x27;rx&#x27;,19);shadow.setAttribute(&#x27;ry&#x27;,6);shadow.setAttribute(&#x27;opacity&#x27;,&#x27;.65&#x27;);
+}
+function hideEffects(){
+  impact.classList.remove(&#x27;hit&#x27;);pop.classList.remove(&#x27;hit&#x27;);
+  impact.setAttribute(&#x27;opacity&#x27;,&#x27;0&#x27;);pop.setAttribute(&#x27;opacity&#x27;,&#x27;0&#x27;);
+}
+function stop(){
+  generation++;
+  cancelAnimationFrame(raf);clearTimeout(delayId);
+  gesture=null;hideEffects();
+}
+function newGame(){
+  stop();left=totalBalls;points=0;aim.value=0;powerUI(50);aimUI();homeBall();stats();setPhase(&#x27;ready&#x27;);
+  $(&#x27;register&#x27;).hidden=true;
+  status.textContent=&#x27;Aim &amp; tap Set power, then tap Roll! Or swipe up on the lane.&#x27;;
+}
+function charge(){
+  if(phase!==&#x27;ready&#x27;)return;
+  setPhase(&#x27;aiming&#x27;);status.textContent=&#x27;Tap Roll! when the power looks right.&#x27;;
+  const start=performance.now();
+  function tick(now){
+    if(phase!==&#x27;aiming&#x27;)return;
+    const progress=((now-start)%1900)/1900;
+    powerUI(progress&lt;.5?progress*200:(1-progress)*200);
+    raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+}
+function finishShot(hit,spot,round){
+  if(round!==generation)return;
+  points+=hit;
+  let personalBest=false;
+  if(points&gt;best){best=points;personalBest=true;try{localStorage.setItem(&#x27;sta-skeeball-best-v1&#x27;,String(best))}catch{}}
+  stats();
+  pop.textContent=hit?&#x27;+&#x27;+hit:&#x27;MISS&#x27;;
+  pop.setAttribute(&#x27;x&#x27;,limit(spot.x,76,324));
+  pop.setAttribute(&#x27;y&#x27;,limit(spot.y-23,110,196));
+  impact.setAttribute(&#x27;transform&#x27;,&#x27;translate(&#x27;+spot.x+&#x27; &#x27;+spot.y+&#x27;)&#x27;);
+  hideEffects();
+  // Restart the CSS score effect even on repeated shots.
+  void pop.getBoundingClientRect();
+  pop.classList.add(&#x27;hit&#x27;);if(hit)impact.classList.add(&#x27;hit&#x27;);
+  status.textContent=hit===100?&#x27;100! Into the corner pocket!&#x27;:hit===50?&#x27;Bullseye! +50 points.&#x27;:hit?&#x27;Nice roll! +&#x27;+hit+&#x27; points.&#x27;:&#x27;Miss! Try another angle or power.&#x27;;
+  delayId=setTimeout(()=&gt;{
+    if(round!==generation)return;
+    hideEffects();
+    if(left===0){
+      setPhase(&#x27;end&#x27;);
+      status.textContent=(personalBest?&#x27;New personal best! &#x27;:&#x27;Game over! &#x27;)+&#x27;You scored &#x27;+points+&#x27; points.&#x27;;
+      $(&#x27;register&#x27;).hidden=false;ball.setAttribute(&#x27;opacity&#x27;,&#x27;0&#x27;);shadow.setAttribute(&#x27;opacity&#x27;,&#x27;0&#x27;);
+    }else{
+      homeBall();setPhase(&#x27;ready&#x27;);status.textContent=hit?&#x27;+&#x27;+hit+&#x27; points! Aim and roll again.&#x27;:&#x27;Try again! Aim and set your power.&#x27;;
+    }
+  },reduced.matches?200:760);
+}
+function launch(a,p){
+  if(phase!==&#x27;ready&#x27;&amp;&amp;phase!==&#x27;aiming&#x27;)return;
+  cancelAnimationFrame(raf);hideEffects();powerUI(p);
+  setPhase(&#x27;rolling&#x27;);left--;stats();status.textContent=&#x27;Rolling…&#x27;;
+  const round=generation, spot=landing(a,p), hit=valueAt(spot.x,spot.y,p);
+  const start=performance.now(), length=reduced.matches?30:1000+(100-p)*4;
+  function frame(now){
+    if(round!==generation)return;
+    const t=limit((now-start)/length,0,1);
+    let x,y,s,alpha=1;
+    if(t&lt;.58){
+      const q=t/.58;x=mix(200,200+a*.43,q*q);y=mix(436,236,q);s=mix(1,.48,q);
+      shadow.setAttribute(&#x27;cx&#x27;,x);shadow.setAttribute(&#x27;cy&#x27;,y+15*s);
+      shadow.setAttribute(&#x27;rx&#x27;,19*s);shadow.setAttribute(&#x27;ry&#x27;,6*s);shadow.setAttribute(&#x27;opacity&#x27;,.65);
+    }else{
+      const q=(t-.58)/.42;
+      x=mix(200+a*.43,spot.x,q);
+      y=mix(236,spot.y,q)-Math.sin(Math.PI*q)*(28+p*.34);
+      s=mix(.48,.32,q);
+      if(q&gt;.78){alpha=1-(q-.78)/.22;s*=Math.max(.12,alpha)}
+      shadow.setAttribute(&#x27;opacity&#x27;,0);
+    }
+    drawBall(x,y,s,alpha,t*760);
+    if(t&lt;1)raf=requestAnimationFrame(frame);
+    else{ball.setAttribute(&#x27;opacity&#x27;,0);shadow.setAttribute(&#x27;opacity&#x27;,0);finishShot(hit,spot,round)}
+  }
+  raf=requestAnimationFrame(frame);
+}
+aim.addEventListener(&#x27;input&#x27;,aimUI);
+roll.addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(phase===&#x27;ready&#x27;)charge();
+ else if(phase===&#x27;aiming&#x27;)launch(Number(aim.value),power);
+ else if(phase===&#x27;end&#x27;)newGame();
+});
+reset.addEventListener(&#x27;click&#x27;,newGame);
+function svgPoint(e){
+  const matrix=lane.getScreenCTM();
+  if(!matrix)return null;
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+}
+
+lane.addEventListener(&#x27;pointerdown&#x27;,e=&gt;{
+  if(phase!==&#x27;ready&#x27;&amp;&amp;phase!==&#x27;aiming&#x27;)return;
+  const at=svgPoint(e);
+  if(!at||at.y&lt;260||at.y&gt;480||at.x&lt;40||at.x&gt;360)return;
+  if(e.button!==0)return;
+  gesture={id:e.pointerId,x:at.x,y:at.y};
+  lane.setPointerCapture(e.pointerId);
+});
+lane.addEventListener(&#x27;pointermove&#x27;,e=&gt;{
+ if(!gesture||gesture.id!==e.pointerId)return;
+ const at=svgPoint(e);if(!at)return;
+ const a=limit((at.x-gesture.x)*1.6+(gesture.x-200)*.28,-100,100);
+ aim.value=Math.round(a);aimUI();
+});
+lane.addEventListener(&#x27;pointerup&#x27;,e=&gt;{
+ if(!gesture||gesture.id!==e.pointerId)return;
+ const at=svgPoint(e),start=gesture;gesture=null;
+ if(!at)return;
+ const dy=start.y-at.y;
+ if(dy&lt;20)return;
+ const a=limit((at.x-start.x)*1.6+(start.x-200)*.28,-100,100);
+ // A short swipe is gentle; a long swipe sends the ball toward the top.
+ const p=limit(dy/2.45,0,100);
+ aim.value=Math.round(a);aimUI();launch(a,p);
+});
+lane.addEventListener(&#x27;pointercancel&#x27;,()=&gt;{gesture=null});
+window.addEventListener(&#x27;pagehide&#x27;,stop);
+newGame();
+})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe>
         </div>
       </div>
     </div>
@@ -369,29 +710,6 @@
 
 <section id="where" class="sec dots-light">
   <div class="wrap layout">
-    <div class="photos">
-      <figure class="snap tall">
-        <div class="frame">
-          <div class="ph" aria-hidden="true"><b>Photo</b>Skee-Ball lanes</div>
-          <img src="photos/venue-lanes.jpg" alt="Skee-Ball lanes at Anastasia Island's Arcade Museum" loading="lazy" onerror="this.remove()">
-        </div>
-        <figcaption>The lanes, Anastasia Island</figcaption>
-      </figure>
-      <figure class="snap">
-        <div class="frame">
-          <div class="ph" aria-hidden="true"><b>Photo</b>Arcade floor</div>
-          <img src="photos/venue-floor.jpg" alt="Vintage arcade machines at Anastasia Island's Arcade Museum" loading="lazy" onerror="this.remove()">
-        </div>
-        <figcaption>60 years of games</figcaption>
-      </figure>
-      <figure class="snap">
-        <div class="frame">
-          <div class="ph" aria-hidden="true"><b>Photo</b>Outside</div>
-          <img src="photos/venue-outside.jpg" alt="Outside Anastasia Island's Arcade Museum on Anastasia Blvd" loading="lazy" onerror="this.remove()">
-        </div>
-        <figcaption>311 Anastasia Blvd</figcaption>
-      </figure>
-    </div>
     <div class="poster-info">
       <p class="kicker">Where &amp; when</p>
       <h2 class="display">See you on the lanes</h2>
@@ -400,13 +718,10 @@
       <p class="addr"><strong>Anastasia Island&rsquo;s Arcade Museum</strong>311 Anastasia Blvd, St. Augustine, FL 32080</p>
       <a class="btn c" href="https://www.google.com/maps/search/?api=1&amp;query=Anastasia+Island%27s+Arcade+Museum+311+Anastasia+Blvd+St.+Augustine+FL" target="_blank" rel="noopener">Get directions</a>
       <p class="q">Questions? Call Kids Bridge at <a href="tel:+19048248810">(904) 824-8810</a>.</p>
-
     </div>
-  </div>
-  <div class="wrap">
     <div class="map">
-        <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&amp;output=embed"></iframe>
-      </div>
+      <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&amp;output=embed"></iframe>
+    </div>
   </div>
 </section>
 
