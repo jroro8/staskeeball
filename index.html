@@ -38,117 +38,199 @@
 </script>
 <style>
   :root{
-    --ink:#1b1340; --night:#120c2e; --pink:#ff3d8b; --yellow:#ffd23f; --teal:#1fd1c1; --cream:#fff8ec; --muted:#6b6590;
+    --night:#120c2e; --ink:#1b1340; --purple:#3b1f8a; --pink:#ff3d8b; --yellow:#ffd23f; --teal:#1fd1c1; --cream:#fff8ec;
+    --line:3px solid var(--ink);
+    --hard:6px 6px 0 var(--ink);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  .display{font-family:Bungee,Impact,sans-serif;letter-spacing:.01em;line-height:1.02}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+  .display{font-family:Bungee,Impact,sans-serif;font-weight:400;line-height:.98;letter-spacing:.005em}
+  .mono{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+  /* textures */
+  .dots-dark{background-color:var(--night);background-image:radial-gradient(rgba(255,248,236,.09) 1.1px,transparent 1.6px);background-size:7px 7px}
+  .dots-light{background-color:var(--cream);background-image:radial-gradient(rgba(27,19,64,.11) 1.1px,transparent 1.6px);background-size:7px 7px}
+  .checker{height:22px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--cream) 0 50%) 0 0/22px 22px;border-block:var(--line)}
+  .checker.thin{height:14px;background-size:14px 14px;border-block:0}
+
+  /* buttons */
+  .btn{display:inline-block;font-family:Bungee,Impact,sans-serif;font-size:18px;text-decoration:none;padding:16px 24px 14px;border:var(--line);box-shadow:var(--hard);transition:transform .1s,box-shadow .1s;line-height:1}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+  .btn.y{background:var(--yellow);color:var(--ink)}
+  .btn.p{background:var(--pink);color:var(--ink)}
+  .btn.c{background:var(--cream);color:var(--ink)}
+  .btn.big{font-size:22px;padding:20px 28px 18px}
+  .on-dark .btn{border-color:var(--ink)}
 
   /* nav */
-  nav{position:sticky;top:0;z-index:10;background:rgba(18,12,46,.92);backdrop-filter:blur(8px);color:#fff}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  nav .logo{font-family:Bungee;font-size:18px;text-decoration:none}
+  nav{position:sticky;top:0;z-index:20;background:var(--purple);color:var(--cream);border-bottom:var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .logo{font-family:Bungee;font-size:19px;text-decoration:none;margin-right:auto;white-space:nowrap}
   nav .logo span{color:var(--yellow)}
-  nav ul{display:flex;gap:22px;list-style:none;font-weight:600;font-size:14px}
-  nav ul a{text-decoration:none;opacity:.85}
-  nav ul a:hover{opacity:1;color:var(--yellow)}
-  @media(max-width:640px){nav ul{display:none}}
+  nav ul{display:flex;gap:20px;list-style:none;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+  nav ul a{text-decoration:none}
+  nav ul a:hover{color:var(--yellow);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  nav .btn{font-size:14px;padding:10px 14px 8px;box-shadow:3px 3px 0 var(--ink)}
+  @media(max-width:760px){nav ul{display:none}}
 
   /* hero */
-  .hero{background:radial-gradient(circle at 80% 20%,#3b1f8a 0,var(--night) 60%);color:#fff;overflow:hidden;position:relative}
-  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:88px}
-  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}}
-  .hero h1{font-size:clamp(44px,8vw,88px);margin:18px 0 14px}
+  .hero{color:var(--cream);border-bottom:var(--line);position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start;padding-top:56px;padding-bottom:72px}
+  .presents{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border-bottom:2px solid var(--teal);padding-bottom:4px}
+  .hero h1{font-size:clamp(46px,7.4vw,92px);margin:22px 0 26px;color:var(--cream);text-shadow:4px 4px 0 var(--pink)}
   .hero h1 .y{color:var(--yellow)}
-  .hero h1 .p{color:var(--pink)}
-  .hero p.lede{font-size:19px;max-width:520px;opacity:.9}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-block;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:16px;transition:transform .15s}
-  .btn:hover{transform:translateY(-2px)}
-  .btn.pri{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b8195c}
-  .btn.sec{background:transparent;color:#fff;border:2px solid #fff}
-  .btn.dark{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}
-
-  
-
-  section{padding:84px 0}
-  h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
-  .sub{color:var(--muted);font-size:18px;max-width:620px;margin-bottom:40px}
-
-
-  .band{background:var(--ink);color:#fff}
-  .band .sub{color:#c9c3ef}
-
-
-  .cta{background:var(--pink);color:#fff;text-align:center}
-  .cta h2{color:#fff}
-  .cta p{font-size:19px;opacity:.95;margin-bottom:28px}
-
-  footer{background:var(--night);color:#bdb6e6;padding:40px 0;font-size:14px}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-  footer a{color:#fff}
-  .credit{flex-basis:100%;display:flex;justify-content:center;padding-top:22px;margin-top:4px;border-top:1px solid rgba(255,255,255,.12)}
-  .credit a{display:inline-block;line-height:0;opacity:.85;transition:opacity .15s}
-  .credit a:hover{opacity:1}
-
-  .hero h1{margin-top:0}
-  .when{font-weight:800;font-size:17px;margin:26px 0 30px;color:var(--yellow)}
-
-  .board{list-style:none;max-width:640px;margin:0 0 40px;border-top:3px solid var(--ink)}
-  .board li{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid rgba(27,19,64,.18)}
-  .board .what{font-size:22px;font-weight:800}
-  .board .dots{flex:1;border-bottom:3px dotted rgba(27,19,64,.3);transform:translateY(-6px)}
-  .board .amt{font-family:Bungee;font-size:44px;color:var(--pink);line-height:1}
-
-  .tiers{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 44px;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
-  .tiers>div{padding:30px 24px 30px 0}
-  .tiers>div+div{padding-left:28px;border-left:1px solid rgba(255,255,255,.2)}
-  .tiers .lvl{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--teal);margin-bottom:8px}
-  .tiers .num{font-family:Bungee;font-size:clamp(40px,6vw,64px);color:var(--yellow);line-height:1}
-  @media(max-width:640px){.tiers{grid-template-columns:1fr}.tiers>div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.2)}}
-
-  .orgs{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-  .orgs h3{font-size:28px;color:var(--pink);margin-bottom:12px;padding-top:18px;border-top:3px solid var(--ink)}
-  .orgs p{font-size:17px;margin-bottom:12px;max-width:440px}
-  .orgs a{font-weight:800}
-  @media(max-width:760px){.orgs{grid-template-columns:1fr;gap:36px}}
-
-  .where{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .where .big{font-size:22px;font-weight:800;margin:8px 0 18px}
-  .where .addr{font-size:17px;margin-bottom:26px}
-  .where .q{margin-top:24px;color:var(--muted)}
-  .where .q a{font-weight:800;color:var(--ink)}
-  .map{border-radius:18px;overflow:hidden;min-height:340px}
-  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
-  @media(max-width:760px){.where{grid-template-columns:1fr}}
-
-  /* skee-ball lane */
-  .target{width:100%;max-width:360px;margin:0 auto}
-  .target svg{width:100%;height:auto;display:block;overflow:visible}
-  .target .lbl{font-family:Bungee,Impact,sans-serif;font-size:13px;text-anchor:middle;fill:#120c2e}
-  .target .pop{font-family:Bungee,Impact,sans-serif;font-size:28px;text-anchor:middle;fill:#ffd23f;opacity:0;animation:pop 3.6s ease-out infinite}
-  .target .ball{animation:skee 3.6s infinite}
-  .target .hole{animation:flash 3.6s infinite}
-  @keyframes skee{
-    0%{transform:translate(200px,470px) scale(1);opacity:1;animation-timing-function:ease-in}
-    8%{transform:translate(200px,470px) scale(1);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
-    44%{transform:translate(200px,238px) scale(.5);animation-timing-function:ease-out}
-    56%{transform:translate(200px,112px) scale(.42);animation-timing-function:ease-in}
-    64%{transform:translate(200px,138px) scale(.38);opacity:1;animation-timing-function:ease-in}
-    70%{transform:translate(200px,146px) scale(.05);opacity:0}
-    100%{transform:translate(200px,146px) scale(.05);opacity:0}
+  .hero h1 .indent{display:block;padding-left:.9em}
+  .lede{font-size:19px;max-width:30em;color:#e9e3ff}
+  .bill{display:grid;grid-template-columns:auto auto 1fr;margin:32px 0 34px;border:var(--line);border-color:var(--cream);max-width:620px;background:var(--night)}
+  .bill>div{padding:12px 16px;border-right:3px solid var(--cream)}
+  .bill>div:last-child{border-right:0}
+  .bill b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:2px}
+  .bill span{font-family:Bungee;font-size:19px;line-height:1.1;color:var(--yellow)}
+  .bill .place span{font-size:15px;color:var(--cream)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .hero-ctas .alt{color:var(--cream);font-weight:800;text-underline-offset:5px;text-decoration-thickness:2px}
+  .hero-ctas .alt:hover{color:var(--yellow)}
+  .cabinet{position:relative;transform:rotate(1.2deg);margin-top:8px}
+  .cabinet-frame{background:var(--purple);border:3px solid var(--cream);box-shadow:10px 10px 0 var(--pink);padding:14px 10px 6px}
+  .cabinet .tag{position:absolute;top:-16px;left:-12px;transform:rotate(-5deg);background:var(--yellow);color:var(--ink);font-family:Bungee;font-size:15px;padding:7px 12px 5px;border:var(--line);z-index:2}
+  .target{width:100%;max-width:400px;margin:0 auto}
+  .target iframe{width:100%;aspect-ratio:400/740;min-height:590px;border:0;display:block}
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:56px;padding-top:40px}
+    .cabinet{transform:none;max-width:440px;margin:0 auto;width:100%}
   }
-  @keyframes pop{0%,66%{opacity:0;transform:translateY(8px)}74%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-10px)}}
-  @keyframes flash{0%,64%,82%,100%{fill:#05030f}68%,76%{fill:#ffd23f}}
-  @media (prefers-reduced-motion:reduce){.target .ball,.target .pop,.target .hole{animation:none}.target .ball{transform:translate(200px,470px)}}
+  @media(max-width:520px){
+    .bill{grid-template-columns:1fr 1fr}
+    .bill .place{grid-column:1/-1;border-top:3px solid var(--cream)}
+    .bill>div:nth-child(2){border-right:0}
+    .hero h1 .indent{padding-left:.5em}
+  }
+
+  /* section headers */
+  section{position:relative}
+  .sec{padding:84px 0}
+  .kicker{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+  h2.display{font-size:clamp(38px,6vw,68px);margin:8px 0 14px}
+  .intro{font-size:18px;max-width:34em}
+
+  /* tickets */
+  #tickets .head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:46px}
+  #tickets h2{text-shadow:3px 3px 0 var(--yellow)}
+  .stack{display:grid;grid-template-columns:1fr 1fr;gap:40px 36px;align-items:start}
+  .stack .t2{margin-top:44px}
+  @media(max-width:860px){.stack{grid-template-columns:1fr}.stack .t2{margin-top:0}#tickets .head{grid-template-columns:1fr}}
+  .ticket-wrap{filter:drop-shadow(7px 7px 0 var(--ink));display:block;text-decoration:none;transition:transform .12s}
+  .ticket-wrap:hover{transform:translate(-3px,-3px) rotate(-.6deg)}
+  .ticket-wrap:focus-visible{outline:none}
+  .ticket-wrap:focus-visible .ticket{outline:4px solid var(--purple);outline-offset:-10px}
+  .ticket{display:grid;grid-template-columns:1fr 110px;min-height:210px;color:var(--ink);
+    -webkit-mask:radial-gradient(circle at 0 12px,#0000 6.5px,#000 7px) left/51% 24px repeat-y,radial-gradient(circle at 100% 12px,#0000 6.5px,#000 7px) right/51% 24px repeat-y;
+    mask:radial-gradient(circle at 0 12px,#0000 6.5px,#000 7px) left/51% 24px repeat-y,radial-gradient(circle at 100% 12px,#0000 6.5px,#000 7px) right/51% 24px repeat-y}
+  .t1 .ticket{background:var(--yellow)}
+  .t2 .ticket{background:var(--pink)}
+  .ticket .main{padding:22px 22px 20px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:3px solid var(--ink);border-right:0;margin:6px 0 6px 6px}
+  .ticket .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  .ticket .admit{font-family:Bungee;font-size:clamp(34px,4.4vw,48px);line-height:.95}
+  .ticket .who{font-weight:800;font-size:16px}
+  .ticket .price{font-family:Bungee;font-size:clamp(46px,5.6vw,64px);line-height:.9}
+  .ticket .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+  .ticket .go{font-family:Bungee;font-size:14px;border-bottom:3px solid var(--ink);padding-bottom:2px;white-space:nowrap}
+  .ticket .stub{border:3px solid var(--ink);border-left:3px dashed var(--ink);margin:6px 6px 6px 0;display:flex;align-items:center;justify-content:center;background:rgba(255,248,236,.35)}
+  .ticket .stub span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:Bungee;font-size:16px;letter-spacing:.08em;white-space:nowrap}
+  .fine{margin-top:34px;font-size:15px;max-width:40em;border-left:6px solid var(--pink);padding-left:14px}
+  .fine a{font-weight:800}
+
+  /* leaderboard */
+  #sponsor{color:var(--cream);border-block:var(--line)}
+  #sponsor .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+  @media(max-width:860px){#sponsor .wrap{grid-template-columns:1fr;gap:36px}}
+  #sponsor .kicker{color:var(--teal)}
+  #sponsor h2{color:var(--yellow);text-shadow:4px 4px 0 var(--pink)}
+  #sponsor .intro{color:#e9e3ff;margin-bottom:28px}
+  .screen{background:#05030f;border:4px solid var(--cream);box-shadow:10px 10px 0 var(--teal);padding:26px 22px 22px;position:relative;
+    background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+  .screen h3{font-family:Bungee;font-size:clamp(22px,3vw,30px);color:var(--pink);text-align:center;letter-spacing:.06em;margin-bottom:4px}
+  .screen .sub{text-align:center;color:var(--teal);font-size:13px;letter-spacing:.2em;margin-bottom:20px}
+  .scores{width:100%;border-collapse:collapse;font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:clamp(15px,2.2vw,20px);font-weight:700}
+  .scores th{color:var(--teal);font-size:12px;letter-spacing:.18em;text-align:left;padding:0 6px 10px;font-weight:700}
+  .scores th:last-child,.scores td:last-child{text-align:right}
+  .scores td{padding:14px 6px;border-top:2px dashed rgba(255,248,236,.2)}
+  .scores .rank{color:var(--yellow);width:3.6em}
+  .scores .lvl{color:var(--cream)}
+  .scores .lvl small{display:block;color:#a99fd6;font-size:.72em;letter-spacing:.06em;font-weight:400}
+  .scores .pts{color:var(--yellow);font-family:Bungee;font-size:1.3em;font-weight:400}
+  .scores tr:first-child .rank,.scores tr:first-child .pts{color:var(--pink)}
+  .insert{display:block;text-align:center;margin-top:22px;font-family:Bungee;font-size:18px;color:var(--yellow);text-decoration:none;padding:12px;border:2px solid var(--yellow)}
+  .insert:hover{background:var(--yellow);color:var(--ink)}
+  .blink{animation:blink 1.1s steps(1,end) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* cause */
+  #cause{background:var(--teal)}
+  #cause .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:var(--line);box-shadow:var(--hard);background:var(--cream);margin-top:40px}
+  #cause .org{padding:34px 30px 32px}
+  #cause .org+.org{border-left:var(--line)}
+  #cause .org h3{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+  #cause .org:first-child h3{color:var(--purple)}
+  #cause .org:last-child h3{color:var(--pink);text-shadow:2px 2px 0 var(--ink)}
+  #cause .org p{font-size:17px;max-width:26em;margin-bottom:12px}
+  #cause .org a{font-weight:800}
+  #cause .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  #cause .stamp{font-family:Bungee;font-size:15px;border:3px solid var(--ink);padding:8px 12px 6px;transform:rotate(3deg);background:var(--yellow)}
+  @media(max-width:760px){#cause .grid{grid-template-columns:1fr}#cause .org+.org{border-left:0;border-top:var(--line)}}
+
+  /* venue */
+  #where .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:start}
+  @media(max-width:900px){#where .layout{grid-template-columns:1fr;gap:44px}#where .poster-info{order:-1}}
+  .photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:18px}
+  .snap{position:relative;background:#fff;padding:10px 10px 0;border:2px solid var(--ink);box-shadow:var(--hard)}
+  .snap .frame{position:relative;overflow:hidden;background:var(--night);aspect-ratio:4/3}
+  .snap.tall{grid-row:span 2}
+  .snap.tall .frame{aspect-ratio:3/4.4}
+  .snap:nth-child(1){transform:rotate(-1.6deg)}
+  .snap:nth-child(2){transform:rotate(1.8deg);margin-top:10px}
+  .snap:nth-child(3){transform:rotate(-.8deg)}
+  .snap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.18) saturate(1.12) brightness(1.04)}
+  .snap .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 45%,rgba(5,3,15,.55) 100%)}
+  .snap .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px;color:var(--cream);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    background-color:var(--purple);background-image:radial-gradient(rgba(255,210,63,.35) 1.4px,transparent 2px);background-size:8px 8px}
+  .snap .ph b{font-family:Bungee;font-size:22px;font-weight:400;letter-spacing:0;color:var(--yellow)}
+  .snap figcaption{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;padding:8px 2px 10px;color:#4d4673}
+  .poster-info .date{font-family:Bungee;font-size:clamp(30px,4vw,44px);line-height:1;margin:6px 0 4px}
+  .poster-info .time{font-family:Bungee;font-size:22px;color:var(--pink);text-shadow:2px 2px 0 var(--ink);margin-bottom:26px}
+  .addr{border-top:var(--line);border-bottom:var(--line);padding:18px 0;margin-bottom:26px;font-size:18px}
+  .addr strong{display:block;font-size:20px}
+  .q{margin-top:26px;font-size:16px}
+  .q a{font-weight:800}
+  .map{margin-top:56px;border:var(--line);box-shadow:var(--hard);height:300px;background:var(--purple)}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+
+  /* final cta */
+  .cta{background:var(--yellow);border-top:var(--line);text-align:center;padding:84px 0 90px}
+  .cta h2{font-size:clamp(44px,8vw,96px);text-shadow:4px 4px 0 var(--pink);margin-bottom:12px}
+  .cta p{font-size:19px;max-width:30em;margin:0 auto 34px}
+  .cta .btn{background:var(--ink);color:var(--yellow);box-shadow:6px 6px 0 var(--pink)}
+  .cta .btn:hover{box-shadow:8px 8px 0 var(--pink)}
+
+  footer{background:var(--night);color:#c9c1ee;padding:38px 0 30px;font-size:14px;border-top:var(--line)}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+  footer a{color:var(--cream)}
+  .credit{display:flex;justify-content:center;padding-top:24px;margin-top:24px;border-top:2px dashed rgba(255,248,236,.18)}
+  .credit a{display:inline-block;line-height:0;opacity:.85}
+  .credit a:hover{opacity:1}
 </style>
 </head>
 <body>
 
-<nav>
+<nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top">STA <span>SKEE-BALL</span></a>
     <ul>
@@ -157,98 +239,125 @@
       <li><a href="#cause">The cause</a></li>
       <li><a href="#where">Where</a></li>
     </ul>
+    <a class="btn y" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register</a>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero dots-dark" id="top">
   <div class="wrap">
     <div>
-      <h1 class="display">Roll for a <span class="y">cause</span>. Score for <span class="p">kids</span>.</h1>
+      <span class="presents">Kids Bridge &amp; Project Chance present</span>
+      <h1 class="display">Roll for a <span class="y">cause.</span> <span class="indent">Score for kids.</span></h1>
       <p class="lede">Grab a partner and hit the lanes for a Skee-Ball fundraiser supporting Kids Bridge and Project Chance.</p>
-      <p class="when">Sun, Jan 17, 2027 &middot; Noon&ndash;2 p.m. &middot; Anastasia Island&rsquo;s Arcade Museum</p>
-      <div class="btns">
-        <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
-        <a class="btn sec" href="#sponsor">Become a sponsor</a>
+      <div class="bill">
+        <div><b>Sunday</b><span>Jan 17, 2027</span></div>
+        <div><b>Lanes open</b><span>Noon&ndash;2 p.m.</span></div>
+        <div class="place"><b>Venue</b><span>Anastasia Island&rsquo;s Arcade Museum</span></div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn y big" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
+        <a class="alt" href="#sponsor">or become a sponsor &darr;</a>
       </div>
     </div>
-    <div class="target" aria-hidden="true">
-      <svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="laneG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a1d66"/><stop offset="1" stop-color="#4a33a8"/>
-          </linearGradient>
-          <radialGradient id="ballG" cx=".35" cy=".3" r=".75">
-            <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#ddd8f7"/><stop offset="1" stop-color="#7d74b8"/>
-          </radialGradient>
-        </defs>
-        <!-- cabinet back -->
-        <rect x="52" y="14" width="296" height="200" rx="22" fill="#120c2e" stroke="#ffd23f" stroke-width="4"/>
-        <!-- 100 pockets -->
-        <ellipse cx="96" cy="52" rx="17" ry="10" fill="#ff3d8b"/><ellipse cx="96" cy="54" rx="10" ry="5.5" fill="#05030f"/>
-        <ellipse cx="304" cy="52" rx="17" ry="10" fill="#ff3d8b"/><ellipse cx="304" cy="54" rx="10" ry="5.5" fill="#05030f"/>
-        <text x="96" y="34" class="lbl" style="fill:#ff3d8b">100</text><text x="304" y="34" class="lbl" style="fill:#ff3d8b">100</text>
-        <!-- rings, seen at an angle -->
-        <ellipse cx="200" cy="128" rx="118" ry="66" fill="#1fd1c1"/>
-        <ellipse cx="200" cy="132" rx="92" ry="51" fill="#ffd23f"/>
-        <ellipse cx="200" cy="136" rx="66" ry="37" fill="#ff3d8b"/>
-        <ellipse cx="200" cy="139" rx="42" ry="24" fill="#fff8ec"/>
-        <ellipse cx="200" cy="141" rx="20" ry="11" fill="#05030f" class="hole"/>
-        <text x="200" y="76" class="lbl">10</text>
-        <text x="200" y="95" class="lbl">20</text>
-        <text x="200" y="112" class="lbl" style="fill:#fff">30</text>
-        <text x="200" y="127" class="lbl">40</text>
-        <!-- lane -->
-        <polygon points="138,214 262,214 356,520 44,520" fill="url(#laneG)"/>
-        <polygon points="138,214 150,214 64,520 44,520" fill="#ff3d8b"/>
-        <polygon points="250,214 262,214 356,520 336,520" fill="#ff3d8b"/>
-        <path d="M184 226 L168 520 M216 226 L232 520" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
-        <!-- ramp hump -->
-        <path d="M146 232 Q200 214 254 232 L258 246 Q200 230 142 246 Z" fill="#1fd1c1"/>
-        <!-- score pop -->
-        <text x="200" y="47" class="pop">+50</text>
-        <!-- ball -->
-        <g class="ball"><circle r="26" fill="url(#ballG)"/></g>
-      </svg>
+    <div class="cabinet">
+      <span class="tag" aria-hidden="true">Warm up here &rarr;</span>
+      <div class="cabinet-frame">
+        <div class="target">
+          <iframe
+            src="/sta-skeeball-game.html"
+            title="Play Skee-Ball">
+          </iframe>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<section id="tickets">
-  <div class="wrap">
-    <h2 class="display">Get in the game</h2>
-    <p class="sub">Play solo or bring a teammate. Your spot is confirmed once payment goes through on the Kids Bridge site.</p>
-    <ul class="board">
-      <li><span class="what">Individual player</span><span class="dots"></span><span class="amt">$35</span></li>
-      <li><span class="what">Team of two</span><span class="dots"></span><span class="amt">$70</span></li>
-    </ul>
-    <a class="btn dark" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register at kids-bridge.org &rarr;</a>
-  </div>
-</section>
+<div class="checker" aria-hidden="true"></div>
 
-<section class="band" id="sponsor">
+<section id="tickets" class="sec dots-light">
   <div class="wrap">
-    <h2 class="display">Sponsor the fun</h2>
-    <p class="sub">Local businesses and supporters can back the event at three levels.</p>
-    <div class="tiers">
-      <div><span class="lvl">Champion</span><span class="num">$300</span></div>
-      <div><span class="lvl">All-Star</span><span class="num">$150</span></div>
-      <div><span class="lvl">Fan</span><span class="num">$50</span></div>
-    </div>
-    <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Sign up as a sponsor &rarr;</a>
-  </div>
-</section>
-
-<section id="cause">
-  <div class="wrap">
-    <h2 class="display">Where your money goes</h2>
-    <p class="sub">Every ticket and sponsorship supports two organizations doing big things for kids.</p>
-    <div class="orgs">
+    <div class="head">
       <div>
+        <p class="kicker">Admission</p>
+        <h2 class="display">Get in the game</h2>
+        <p class="intro">Play solo or bring a teammate. Your spot is confirmed once payment goes through on the Kids Bridge site.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <a class="ticket-wrap t1" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener" aria-label="Register as an individual player, $35">
+        <div class="ticket">
+          <div class="main">
+            <div class="top"><span>STA Skee-Ball</span><span class="mono">No. 000035</span></div>
+            <div>
+              <div class="admit">Admit one</div>
+              <div class="who">Individual player</div>
+            </div>
+            <div class="row"><span class="price">$35</span><span class="go">Register &rarr;</span></div>
+          </div>
+          <div class="stub" aria-hidden="true"><span>Jan 17 &middot; 2027</span></div>
+        </div>
+      </a>
+      <a class="ticket-wrap t2" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener" aria-label="Register a team of two, $70">
+        <div class="ticket">
+          <div class="main">
+            <div class="top"><span>STA Skee-Ball</span><span class="mono">No. 000070</span></div>
+            <div>
+              <div class="admit">Admit two</div>
+              <div class="who">Team of two</div>
+            </div>
+            <div class="row"><span class="price">$70</span><span class="go">Register &rarr;</span></div>
+          </div>
+          <div class="stub" aria-hidden="true"><span>Jan 17 &middot; 2027</span></div>
+        </div>
+      </a>
+    </div>
+    <p class="fine">Tickets are sold through Kids Bridge. Fill out the player form at <a href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">kids-bridge.org</a>, then pay on the next page to lock in your spot.</p>
+  </div>
+</section>
+
+<section id="sponsor" class="sec dots-dark">
+  <div class="wrap">
+    <div>
+      <p class="kicker">For local businesses</p>
+      <h2 class="display">Sponsor the fun</h2>
+      <p class="intro">Local businesses and supporters can back the event at three levels. Put your name at the top of the board.</p>
+      <a class="btn p" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Sign up as a sponsor &rarr;</a>
+    </div>
+    <div class="screen">
+      <h3>High scores</h3>
+      <p class="sub mono">SPONSOR LEVELS</p>
+      <table class="scores">
+        <caption class="sr">Sponsorship levels and prices</caption>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Level</th><th scope="col">Score</th></tr></thead>
+        <tbody>
+          <tr><td class="rank">1ST</td><td class="lvl">CHAMPION<small>Your name here?</small></td><td class="pts">$300</td></tr>
+          <tr><td class="rank">2ND</td><td class="lvl">ALL-STAR<small>Your name here?</small></td><td class="pts">$150</td></tr>
+          <tr><td class="rank">3RD</td><td class="lvl">FAN<small>Your name here?</small></td><td class="pts">$50</td></tr>
+        </tbody>
+      </table>
+      <a class="insert" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener"><span class="blink" aria-hidden="true">&#9654; </span>Insert sponsor to continue</a>
+    </div>
+  </div>
+</section>
+
+<section id="cause" class="sec">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">The cause</p>
+        <h2 class="display">Where the quarters go</h2>
+        <p class="intro">Every ticket and sponsorship supports two organizations doing big things for kids.</p>
+      </div>
+      <span class="stamp" aria-hidden="true">Every roll counts</span>
+    </div>
+    <div class="grid">
+      <div class="org">
         <h3 class="display">Kids Bridge</h3>
         <p>Kids Bridge is a 501(c)(3) nonprofit that gives children and families going through hard times a safe, supportive place to land. Programs run on a sliding fee scale, and some are free.</p>
         <p><a href="https://www.kids-bridge.org" target="_blank" rel="noopener">kids-bridge.org</a></p>
       </div>
-      <div>
+      <div class="org">
         <h3 class="display">Project Chance</h3>
         <p>Project Chance trains service dogs for children with autism and other developmental disabilities.</p>
       </div>
@@ -256,18 +365,48 @@
   </div>
 </section>
 
-<section id="where" style="padding-top:0">
-  <div class="wrap where">
-    <div>
+<div class="checker" aria-hidden="true"></div>
+
+<section id="where" class="sec dots-light">
+  <div class="wrap layout">
+    <div class="photos">
+      <figure class="snap tall">
+        <div class="frame">
+          <div class="ph" aria-hidden="true"><b>Photo</b>Skee-Ball lanes</div>
+          <img src="photos/venue-lanes.jpg" alt="Skee-Ball lanes at Anastasia Island's Arcade Museum" loading="lazy" onerror="this.remove()">
+        </div>
+        <figcaption>The lanes, Anastasia Island</figcaption>
+      </figure>
+      <figure class="snap">
+        <div class="frame">
+          <div class="ph" aria-hidden="true"><b>Photo</b>Arcade floor</div>
+          <img src="photos/venue-floor.jpg" alt="Vintage arcade machines at Anastasia Island's Arcade Museum" loading="lazy" onerror="this.remove()">
+        </div>
+        <figcaption>60 years of games</figcaption>
+      </figure>
+      <figure class="snap">
+        <div class="frame">
+          <div class="ph" aria-hidden="true"><b>Photo</b>Outside</div>
+          <img src="photos/venue-outside.jpg" alt="Outside Anastasia Island's Arcade Museum on Anastasia Blvd" loading="lazy" onerror="this.remove()">
+        </div>
+        <figcaption>311 Anastasia Blvd</figcaption>
+      </figure>
+    </div>
+    <div class="poster-info">
+      <p class="kicker">Where &amp; when</p>
       <h2 class="display">See you on the lanes</h2>
-      <p class="big">Sunday, January 17, 2027<br>Noon &ndash; 2:00 p.m.</p>
-      <p class="addr"><strong>Anastasia Island&rsquo;s Arcade Museum</strong><br>311 Anastasia Blvd<br>St. Augustine, FL 32080</p>
-      <a class="btn dark" href="https://www.google.com/maps/search/?api=1&amp;query=Anastasia+Island%27s+Arcade+Museum+311+Anastasia+Blvd+St.+Augustine+FL" target="_blank" rel="noopener">Get directions</a>
+      <p class="date">Sun, Jan 17, 2027</p>
+      <p class="time">Noon &ndash; 2:00 p.m.</p>
+      <p class="addr"><strong>Anastasia Island&rsquo;s Arcade Museum</strong>311 Anastasia Blvd, St. Augustine, FL 32080</p>
+      <a class="btn c" href="https://www.google.com/maps/search/?api=1&amp;query=Anastasia+Island%27s+Arcade+Museum+311+Anastasia+Blvd+St.+Augustine+FL" target="_blank" rel="noopener">Get directions</a>
       <p class="q">Questions? Call Kids Bridge at <a href="tel:+19048248810">(904) 824-8810</a>.</p>
+
     </div>
+  </div>
+  <div class="wrap">
     <div class="map">
-      <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&amp;output=embed"></iframe>
-    </div>
+        <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&amp;output=embed"></iframe>
+      </div>
   </div>
 </section>
 
@@ -275,15 +414,17 @@
   <div class="wrap">
     <h2 class="display">Ready to roll?</h2>
     <p>Sign up solo or as a team of two, and help Kids Bridge and Project Chance keep doing good.</p>
-    <a class="btn dark" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
+    <a class="btn big" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>Presented by <b style="color:#fff">Kids Bridge</b> &amp; <b style="color:#fff">Project Chance</b><br>Kids Bridge · 238 San Marco Ave, St. Augustine, FL 32084</div>
-    <div><a href="tel:+19048248810">(904) 824-8810</a> · <a href="https://www.kids-bridge.org" target="_blank" rel="noopener">kids-bridge.org</a></div>
-<div class="credit"><a href="https://jroro.marketing/?utm_source=client-site&amp;utm_medium=footer-credit" target="_blank" rel="noopener" aria-label="Made by jroro marketing"><svg xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 171.81 40" role="img" aria-label="Website by jroro marketing"><title>Website by jroro marketing</title><svg x="0" y="6" width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4A3A33"/><g transform="translate(256 256) scale(1.16) translate(-256 -256)"><path transform="translate(217.9,350.0) scale(0.2084,-0.2084)" fill="#F5EEE3" d="M414.4305325523019 161.71655175834894Q414.4305325523019 102.9484938159585 428.23582462593913 53.24317366629839Q442.0411166995764 3.537853516638279 460.2010682784021 -42.00742879137397Q478.3610198572278 -87.55271109938622 492.16631193086505 -132.88199104741216Q505.9716040045023 -178.2112709954381 505.9716040045023 -228.2272485345602Q505.9716040045023 -333.41091699153185 433.58925765007734 -397.1854031570256Q361.2069112956524 -460.9598893225193 236.03409228473902 -460.9598893225193Q144.85313883423805 -460.9598893225193 82.33203645795584 -433.3066479489207Q19.810934081673622 -405.65340657532215 -12.44629069045186 -359.6868806965649Q-44.70351546257734 -313.7203548178077 -44.70351546257734 -259.0778440758586Q-44.70351546257734 -196.32873014360666 -13.464986898005009 -165.24217334017158Q17.773541666567326 -134.1556165367365 69.94130419939756 -134.1556165367365Q120.85575293004513 -134.1556165367365 152.04630574584007 -168.70748168975115Q183.23685856163502 -203.2593468427658 183.23685856163502 -259.4564609378576V-328.0058613270521Q183.23685856163502 -370.9418291002512 203.2501337081194 -392.3391421698034Q223.26340885460377 -413.73645523935556 261.5459773764014 -413.73645523935556Q309.6926342770457 -413.5017908513546 335.0619516596198 -384.9457579739392Q360.4312690421939 -356.38972509652376 360.4312690421939 -301.86169319599867Q360.4312690421939 -255.8030152991414 340.777979247272 -213.65768904611468Q321.12468945235014 -171.51236279308796 292.0807520337403 -130.9217208661139Q263.0368146151304 -90.33107893913984 234.01153922453523 -49.82309912145138Q204.98626383394003 -9.315119303762913 185.33297403901815 33.127533446997404Q165.67968424409628 75.57018619775772 165.67968424409628 121.6421982422471V759.6192508116364Q165.67968424409628 776.2830755189061 160.04239355400205 783.648334633559Q154.4051028639078 791.0135937482119 141.93052718043327 792.5068977847695L81.02092659473419 794.5975234359503Q68.9890504553914 796.688149087131 63.78243749961257 802.3534138984978Q58.57582454383373 808.0186787098646 58.57582454383373 816.6505662426353Q58.57582454383373 826.6824350580573 64.84108650684357 832.867688883096Q71.1063484698534 839.0529427081347 86.80480013042688 844.6395263671875L311.2905206680298 915.5701503902674Q336.33821972459555 924.4447000324726 350.322039142251 927.9339836426079Q364.3058585599065 931.4232672527432 375.59906412661076 931.4232672527432Q394.9267924800515 931.4232672527432 404.6786625161767 920.6207369789481Q414.4305325523019 909.818206705153 414.4305325523019 892.0557586252689Z"/><path transform="translate(217.9,350.0) scale(0.2084,-0.2084)" fill="#E2725B" d="M272.75927734375 1078.9647911787033Q203.23693424463272 1078.9647911787033 160.62644694000483 1119.1127103678882Q118.01595963537693 1159.2606295570731 118.01595963537693 1221.2044298499823Q118.01595963537693 1283.2895717769861 160.8317849934101 1323.021497964859Q203.6476103514433 1362.753424152732 272.75927734375 1362.753424152732Q342.77762158215046 1362.753424152732 386.0001152344048 1322.8014967441559Q429.22260888665915 1282.8495693355799 429.22260888665915 1221.2044298499823Q429.22260888665915 1159.2606295570731 385.89744620770216 1119.1127103678882Q342.5722835287452 1078.9647911787033 272.75927734375 1078.9647911787033Z"/></g></svg><g fill="#D9CDBF"><path transform="translate(38.00 25.50) scale(0.01350 -0.01350)" d="M216 0 26 700H133L275 117L438 700H549L707 115L851 700H958L765 0H648L491 557L330 0Z"/><path transform="translate(51.38 25.50) scale(0.01350 -0.01350)" d="M296 -12Q224 -12 168.0 21.0Q112 54 80.5 113.0Q49 172 49 250Q49 330 80.5 389.5Q112 449 168.0 482.5Q224 516 298.0 516.0Q372 516 425.0 483.0Q478 450 507.0 395.5Q536 341 536 275Q536 265 535.5 253.5Q535 242 534 228H147Q150 182 168 149Q188 110 222.0 90.5Q256 71 296 71Q344 71 375.0 92.0Q406 113 421 149H521Q508 103 477.0 66.5Q446 30 400.5 9.0Q355 -12 296 -12ZM149 299H436Q433 362 394.0 397.5Q355 433 297 433Q256 433 222.0 414.5Q188 396 168 361Q153 335 149 299Z"/><path transform="translate(59.30 25.50) scale(0.01350 -0.01350)" d="M343 -12Q302 -12 268.5 -0.5Q235 11 210.0 31.0Q185 51 168 77L158 0H68V720H168V425Q192 463 235.5 489.5Q279 516 343 516Q415 516 470.0 481.5Q525 447 555.5 387.5Q586 328 586 251Q586 176 555.5 116.0Q525 56 470.0 22.0Q415 -12 343 -12ZM327 75Q373 75 408.5 97.0Q444 119 464.5 159.0Q485 199 485.0 252.0Q485 305 464.5 344.5Q444 384 408.5 406.5Q373 429 327 429Q280 429 244.5 406.5Q209 384 189.0 344.5Q169 305 169.0 252.0Q169 199 189.0 159.0Q209 119 244.5 97.0Q280 75 327 75Z"/><path transform="translate(67.97 25.50) scale(0.01350 -0.01350)" d="M263 -12Q199 -12 151.0 9.0Q103 30 75.0 68.0Q47 106 41 157H143Q148 133 162.5 113.0Q177 93 202.5 81.0Q228 69 263 69Q296 69 317.5 78.5Q339 88 349.0 104.5Q359 121 359 140Q359 168 345.5 182.5Q332 197 305.5 205.5Q279 214 242 221Q207 227 174.5 237.5Q142 248 116.5 264.0Q91 280 76.0 304.5Q61 329 61 365Q61 408 84.0 442.5Q107 477 149.5 496.5Q192 516 250 516Q334 516 385.0 476.0Q436 436 445 363H348Q344 397 318.0 415.5Q292 434 249 434Q206 434 183.0 417.0Q160 400 160 372Q160 354 173.0 340.0Q186 326 211.5 316.5Q237 307 274 299Q327 289 369.0 274.0Q411 259 436.0 230.0Q461 201 461 147Q462 100 437.5 64.0Q413 28 368.5 8.0Q324 -12 263 -12Z"/><path transform="translate(74.97 25.50) scale(0.01350 -0.01350)" d="M75 0V504H175V0ZM126 599Q97 599 78.5 617.0Q60 635 60 663Q60 690 78.5 707.5Q97 725 126 725Q154 725 173.0 707.5Q192 690 192 663Q192 635 173.0 617.0Q154 599 126 599Z"/><path transform="translate(78.45 25.50) scale(0.01350 -0.01350)" d="M276 0Q228 0 193.0 15.0Q158 30 139.0 65.0Q120 100 120 160V419H33V504H120L132 630H220V504H363V419H220V159Q220 116 238.0 100.5Q256 85 300 85H358V0Z"/><path transform="translate(84.01 25.50) scale(0.01350 -0.01350)" d="M296 -12Q224 -12 168.0 21.0Q112 54 80.5 113.0Q49 172 49 250Q49 330 80.5 389.5Q112 449 168.0 482.5Q224 516 298.0 516.0Q372 516 425.0 483.0Q478 450 507.0 395.5Q536 341 536 275Q536 265 535.5 253.5Q535 242 534 228H147Q150 182 168 149Q188 110 222.0 90.5Q256 71 296 71Q344 71 375.0 92.0Q406 113 421 149H521Q508 103 477.0 66.5Q446 30 400.5 9.0Q355 -12 296 -12ZM149 299H436Q433 362 394.0 397.5Q355 433 297 433Q256 433 222.0 414.5Q188 396 168 361Q153 335 149 299Z"/><path transform="translate(95.49 25.50) scale(0.01350 -0.01350)" d="M343 -12Q302 -12 268.5 -0.5Q235 11 210.0 31.0Q185 51 168 77L158 0H68V720H168V425Q192 463 235.5 489.5Q279 516 343 516Q415 516 470.0 481.5Q525 447 555.5 387.5Q586 328 586 251Q586 176 555.5 116.0Q525 56 470.0 22.0Q415 -12 343 -12ZM327 75Q373 75 408.5 97.0Q444 119 464.5 159.0Q485 199 485.0 252.0Q485 305 464.5 344.5Q444 384 408.5 406.5Q373 429 327 429Q280 429 244.5 406.5Q209 384 189.0 344.5Q169 305 169.0 252.0Q169 199 189.0 159.0Q209 119 244.5 97.0Q280 75 327 75Z"/><path transform="translate(104.16 25.50) scale(0.01350 -0.01350)" d="M126 -220 249 56H220L21 504H129L287 138L446 504H551L231 -220Z"/></g><g fill="#F5EEE3"><path transform="translate(117.87 26.00) scale(0.00950 -0.00950)" d="M447 164Q447 111 462.0 63.0Q477 15 496.0 -31.5Q515 -78 530.0 -124.0Q545 -170 545 -218Q545 -330 464.0 -398.0Q383 -466 245 -466Q146 -466 79.0 -436.0Q12 -406 -22.5 -357.0Q-57 -308 -57 -250Q-57 -187 -25.0 -154.5Q7 -122 61 -122Q113 -122 143.5 -157.5Q174 -193 174 -250V-301Q174 -348 199.0 -373.0Q224 -398 272 -398Q325 -398 353.0 -369.0Q381 -340 381 -285Q381 -243 363.0 -204.0Q345 -165 318.0 -126.5Q291 -88 264.0 -48.5Q237 -9 219.0 32.0Q201 73 201 116V746Q201 770 193.0 780.5Q185 791 168 794L108 797Q90 800 82.5 808.5Q75 817 75 829Q75 844 84.0 853.5Q93 863 118 871L294 935Q330 948 351.5 953.5Q373 959 389 959Q418 959 432.5 943.0Q447 927 447 901ZM295 1128Q223 1128 178.5 1166.5Q134 1205 134 1267Q134 1329 178.5 1366.5Q223 1404 295 1404Q368 1404 412.5 1366.0Q457 1328 457 1267Q457 1205 412.5 1166.5Q368 1128 295 1128Z"/><path transform="translate(123.74 26.00) scale(0.00950 -0.00950)" d="M433 901 443 741Q448 754 453 767Q495 865 562.0 915.0Q629 965 705 965Q798 965 849.0 913.0Q900 861 900 766Q900 687 866.5 647.5Q833 608 780.0 608.0Q727 608 698.5 637.0Q670 666 670 718V753Q669 786 654.5 802.0Q640 818 606 818Q566 818 529.5 786.5Q493 755 470.0 691.0Q447 627 447 528V149Q447 122 458.0 109.0Q469 96 498 91L586 78Q608 75 619.0 65.0Q630 55 630 38Q630 20 617.0 10.0Q604 0 579 0H134Q108 0 96.0 10.0Q84 20 84 37Q84 51 92.5 60.5Q101 70 120 76L163 86Q182 92 191.5 105.5Q201 119 201 148V744Q201 768 193.0 778.5Q185 789 168 792L108 795Q90 799 82.5 807.0Q75 815 75 828Q75 842 84.5 851.5Q94 861 118 870L291 932Q335 948 356.0 953.5Q377 959 389 959Q409 959 419.5 945.5Q430 932 433 901Z"/><path transform="translate(132.57 26.00) scale(0.00950 -0.00950)" d="M593 965Q744 965 858.5 902.0Q973 839 1037.5 727.0Q1102 615 1102 469Q1102 328 1036.0 216.5Q970 105 854.0 40.5Q738 -24 585 -24Q434 -24 320.0 39.5Q206 103 141.5 215.0Q77 327 77 472Q77 615 142.5 726.0Q208 837 324.0 901.0Q440 965 593 965ZM664 71Q740 82 786.5 136.5Q833 191 847.5 284.5Q862 378 839 508Q817 637 770.0 722.0Q723 807 657.5 844.5Q592 882 514 870Q439 858 392.0 804.0Q345 750 331.0 656.5Q317 563 339 433Q361 304 408.0 219.0Q455 134 520.5 96.5Q586 59 664 71Z"/><path transform="translate(143.77 26.00) scale(0.00950 -0.00950)" d="M433 901 443 741Q448 754 453 767Q495 865 562.0 915.0Q629 965 705 965Q798 965 849.0 913.0Q900 861 900 766Q900 687 866.5 647.5Q833 608 780.0 608.0Q727 608 698.5 637.0Q670 666 670 718V753Q669 786 654.5 802.0Q640 818 606 818Q566 818 529.5 786.5Q493 755 470.0 691.0Q447 627 447 528V149Q447 122 458.0 109.0Q469 96 498 91L586 78Q608 75 619.0 65.0Q630 55 630 38Q630 20 617.0 10.0Q604 0 579 0H134Q108 0 96.0 10.0Q84 20 84 37Q84 51 92.5 60.5Q101 70 120 76L163 86Q182 92 191.5 105.5Q201 119 201 148V744Q201 768 193.0 778.5Q185 789 168 792L108 795Q90 799 82.5 807.0Q75 815 75 828Q75 842 84.5 851.5Q94 861 118 870L291 932Q335 948 356.0 953.5Q377 959 389 959Q409 959 419.5 945.5Q430 932 433 901Z"/><path transform="translate(152.61 26.00) scale(0.00950 -0.00950)" d="M593 965Q744 965 858.5 902.0Q973 839 1037.5 727.0Q1102 615 1102 469Q1102 328 1036.0 216.5Q970 105 854.0 40.5Q738 -24 585 -24Q434 -24 320.0 39.5Q206 103 141.5 215.0Q77 327 77 472Q77 615 142.5 726.0Q208 837 324.0 901.0Q440 965 593 965ZM664 71Q740 82 786.5 136.5Q833 191 847.5 284.5Q862 378 839 508Q817 637 770.0 722.0Q723 807 657.5 844.5Q592 882 514 870Q439 858 392.0 804.0Q345 750 331.0 656.5Q317 563 339 433Q361 304 408.0 219.0Q455 134 520.5 96.5Q586 59 664 71Z"/></g><circle cx="167.41" cy="23.6" r="2.4" fill="#E2725B"/></svg></a></div>
+    <div class="row">
+      <div>Presented by <b style="color:var(--cream)">Kids Bridge</b> &amp; <b style="color:var(--cream)">Project Chance</b><br>Kids Bridge · 238 San Marco Ave, St. Augustine, FL 32084</div>
+      <div><a href="tel:+19048248810">(904) 824-8810</a> · <a href="https://www.kids-bridge.org" target="_blank" rel="noopener">kids-bridge.org</a></div>
+    </div>
+    <div class="credit"><a href="https://jroro.marketing/?utm_source=client-site&amp;utm_medium=footer-credit" target="_blank" rel="noopener" aria-label="Made by jroro marketing"><svg xmlns="http://www.w3.org/2000/svg" width="172" height="40" viewBox="0 0 171.81 40" role="img" aria-label="Website by jroro marketing"><title>Website by jroro marketing</title><svg x="0" y="6" width="28" height="28" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#4A3A33"/><g transform="translate(256 256) scale(1.16) translate(-256 -256)"><path transform="translate(217.9,350.0) scale(0.2084,-0.2084)" fill="#F5EEE3" d="M414.4305325523019 161.71655175834894Q414.4305325523019 102.9484938159585 428.23582462593913 53.24317366629839Q442.0411166995764 3.537853516638279 460.2010682784021 -42.00742879137397Q478.3610198572278 -87.55271109938622 492.16631193086505 -132.88199104741216Q505.9716040045023 -178.2112709954381 505.9716040045023 -228.2272485345602Q505.9716040045023 -333.41091699153185 433.58925765007734 -397.1854031570256Q361.2069112956524 -460.9598893225193 236.03409228473902 -460.9598893225193Q144.85313883423805 -460.9598893225193 82.33203645795584 -433.3066479489207Q19.810934081673622 -405.65340657532215 -12.44629069045186 -359.6868806965649Q-44.70351546257734 -313.7203548178077 -44.70351546257734 -259.0778440758586Q-44.70351546257734 -196.32873014360666 -13.464986898005009 -165.24217334017158Q17.773541666567326 -134.1556165367365 69.94130419939756 -134.1556165367365Q120.85575293004513 -134.1556165367365 152.04630574584007 -168.70748168975115Q183.23685856163502 -203.2593468427658 183.23685856163502 -259.4564609378576V-328.0058613270521Q183.23685856163502 -370.9418291002512 203.2501337081194 -392.3391421698034Q223.26340885460377 -413.73645523935556 261.5459773764014 -413.73645523935556Q309.6926342770457 -413.5017908513546 335.0619516596198 -384.9457579739392Q360.4312690421939 -356.38972509652376 360.4312690421939 -301.86169319599867Q360.4312690421939 -255.8030152991414 340.777979247272 -213.65768904611468Q321.12468945235014 -171.51236279308796 292.0807520337403 -130.9217208661139Q263.0368146151304 -90.33107893913984 234.01153922453523 -49.82309912145138Q204.98626383394003 -9.315119303762913 185.33297403901815 33.127533446997404Q165.67968424409628 75.57018619775772 165.67968424409628 121.6421982422471V759.6192508116364Q165.67968424409628 776.2830755189061 160.04239355400205 783.648334633559Q154.4051028639078 791.0135937482119 141.93052718043327 792.5068977847695L81.02092659473419 794.5975234359503Q68.9890504553914 796.688149087131 63.78243749961257 802.3534138984978Q58.57582454383373 808.0186787098646 58.57582454383373 816.6505662426353Q58.57582454383373 826.6824350580573 64.84108650684357 832.867688883096Q71.1063484698534 839.0529427081347 86.80480013042688 844.6395263671875L311.2905206680298 915.5701503902674Q336.33821972459555 924.4447000324726 350.322039142251 927.9339836426079Q364.3058585599065 931.4232672527432 375.59906412661076 931.4232672527432Q394.9267924800515 931.4232672527432 404.6786625161767 920.6207369789481Q414.4305325523019 909.818206705153 414.4305325523019 892.0557586252689Z"/><path transform="translate(217.9,350.0) scale(0.2084,-0.2084)" fill="#E2725B" d="M272.75927734375 1078.9647911787033Q203.23693424463272 1078.9647911787033 160.62644694000483 1119.1127103678882Q118.01595963537693 1159.2606295570731 118.01595963537693 1221.2044298499823Q118.01595963537693 1283.2895717769861 160.8317849934101 1323.021497964859Q203.6476103514433 1362.753424152732 272.75927734375 1362.753424152732Q342.77762158215046 1362.753424152732 386.0001152344048 1322.8014967441559Q429.22260888665915 1282.8495693355799 429.22260888665915 1221.2044298499823Q429.22260888665915 1159.2606295570731 385.89744620770216 1119.1127103678882Q342.5722835287452 1078.9647911787033 272.75927734375 1078.9647911787033Z"/></g></svg><g fill="#D9CDBF"><path transform="translate(38.00 25.50) scale(0.01350 -0.01350)" d="M216 0 26 700H133L275 117L438 700H549L707 115L851 700H958L765 0H648L491 557L330 0Z"/><path transform="translate(51.38 25.50) scale(0.01350 -0.01350)" d="M296 -12Q224 -12 168.0 21.0Q112 54 80.5 113.0Q49 172 49 250Q49 330 80.5 389.5Q112 449 168.0 482.5Q224 516 298.0 516.0Q372 516 425.0 483.0Q478 450 507.0 395.5Q536 341 536 275Q536 265 535.5 253.5Q535 242 534 228H147Q150 182 168 149Q188 110 222.0 90.5Q256 71 296 71Q344 71 375.0 92.0Q406 113 421 149H521Q508 103 477.0 66.5Q446 30 400.5 9.0Q355 -12 296 -12ZM149 299H436Q433 362 394.0 397.5Q355 433 297 433Q256 433 222.0 414.5Q188 396 168 361Q153 335 149 299Z"/><path transform="translate(59.30 25.50) scale(0.01350 -0.01350)" d="M343 -12Q302 -12 268.5 -0.5Q235 11 210.0 31.0Q185 51 168 77L158 0H68V720H168V425Q192 463 235.5 489.5Q279 516 343 516Q415 516 470.0 481.5Q525 447 555.5 387.5Q586 328 586 251Q586 176 555.5 116.0Q525 56 470.0 22.0Q415 -12 343 -12ZM327 75Q373 75 408.5 97.0Q444 119 464.5 159.0Q485 199 485.0 252.0Q485 305 464.5 344.5Q444 384 408.5 406.5Q373 429 327 429Q280 429 244.5 406.5Q209 384 189.0 344.5Q169 305 169.0 252.0Q169 199 189.0 159.0Q209 119 244.5 97.0Q280 75 327 75Z"/><path transform="translate(67.97 25.50) scale(0.01350 -0.01350)" d="M263 -12Q199 -12 151.0 9.0Q103 30 75.0 68.0Q47 106 41 157H143Q148 133 162.5 113.0Q177 93 202.5 81.0Q228 69 263 69Q296 69 317.5 78.5Q339 88 349.0 104.5Q359 121 359 140Q359 168 345.5 182.5Q332 197 305.5 205.5Q279 214 242 221Q207 227 174.5 237.5Q142 248 116.5 264.0Q91 280 76.0 304.5Q61 329 61 365Q61 408 84.0 442.5Q107 477 149.5 496.5Q192 516 250 516Q334 516 385.0 476.0Q436 436 445 363H348Q344 397 318.0 415.5Q292 434 249 434Q206 434 183.0 417.0Q160 400 160 372Q160 354 173.0 340.0Q186 326 211.5 316.5Q237 307 274 299Q327 289 369.0 274.0Q411 259 436.0 230.0Q461 201 461 147Q462 100 437.5 64.0Q413 28 368.5 8.0Q324 -12 263 -12Z"/><path transform="translate(74.97 25.50) scale(0.01350 -0.01350)" d="M75 0V504H175V0ZM126 599Q97 599 78.5 617.0Q60 635 60 663Q60 690 78.5 707.5Q97 725 126 725Q154 725 173.0 707.5Q192 690 192 663Q192 635 173.0 617.0Q154 599 126 599Z"/><path transform="translate(78.45 25.50) scale(0.01350 -0.01350)" d="M276 0Q228 0 193.0 15.0Q158 30 139.0 65.0Q120 100 120 160V419H33V504H120L132 630H220V504H363V419H220V159Q220 116 238.0 100.5Q256 85 300 85H358V0Z"/><path transform="translate(84.01 25.50) scale(0.01350 -0.01350)" d="M296 -12Q224 -12 168.0 21.0Q112 54 80.5 113.0Q49 172 49 250Q49 330 80.5 389.5Q112 449 168.0 482.5Q224 516 298.0 516.0Q372 516 425.0 483.0Q478 450 507.0 395.5Q536 341 536 275Q536 265 535.5 253.5Q535 242 534 228H147Q150 182 168 149Q188 110 222.0 90.5Q256 71 296 71Q344 71 375.0 92.0Q406 113 421 149H521Q508 103 477.0 66.5Q446 30 400.5 9.0Q355 -12 296 -12ZM149 299H436Q433 362 394.0 397.5Q355 433 297 433Q256 433 222.0 414.5Q188 396 168 361Q153 335 149 299Z"/><path transform="translate(95.49 25.50) scale(0.01350 -0.01350)" d="M343 -12Q302 -12 268.5 -0.5Q235 11 210.0 31.0Q185 51 168 77L158 0H68V720H168V425Q192 463 235.5 489.5Q279 516 343 516Q415 516 470.0 481.5Q525 447 555.5 387.5Q586 328 586 251Q586 176 555.5 116.0Q525 56 470.0 22.0Q415 -12 343 -12ZM327 75Q373 75 408.5 97.0Q444 119 464.5 159.0Q485 199 485.0 252.0Q485 305 464.5 344.5Q444 384 408.5 406.5Q373 429 327 429Q280 429 244.5 406.5Q209 384 189.0 344.5Q169 305 169.0 252.0Q169 199 189.0 159.0Q209 119 244.5 97.0Q280 75 327 75Z"/><path transform="translate(104.16 25.50) scale(0.01350 -0.01350)" d="M126 -220 249 56H220L21 504H129L287 138L446 504H551L231 -220Z"/></g><g fill="#F5EEE3"><path transform="translate(117.87 26.00) scale(0.00950 -0.00950)" d="M447 164Q447 111 462.0 63.0Q477 15 496.0 -31.5Q515 -78 530.0 -124.0Q545 -170 545 -218Q545 -330 464.0 -398.0Q383 -466 245 -466Q146 -466 79.0 -436.0Q12 -406 -22.5 -357.0Q-57 -308 -57 -250Q-57 -187 -25.0 -154.5Q7 -122 61 -122Q113 -122 143.5 -157.5Q174 -193 174 -250V-301Q174 -348 199.0 -373.0Q224 -398 272 -398Q325 -398 353.0 -369.0Q381 -340 381 -285Q381 -243 363.0 -204.0Q345 -165 318.0 -126.5Q291 -88 264.0 -48.5Q237 -9 219.0 32.0Q201 73 201 116V746Q201 770 193.0 780.5Q185 791 168 794L108 797Q90 800 82.5 808.5Q75 817 75 829Q75 844 84.0 853.5Q93 863 118 871L294 935Q330 948 351.5 953.5Q373 959 389 959Q418 959 432.5 943.0Q447 927 447 901ZM295 1128Q223 1128 178.5 1166.5Q134 1205 134 1267Q134 1329 178.5 1366.5Q223 1404 295 1404Q368 1404 412.5 1366.0Q457 1328 457 1267Q457 1205 412.5 1166.5Q368 1128 295 1128Z"/><path transform="translate(123.74 26.00) scale(0.00950 -0.00950)" d="M433 901 443 741Q448 754 453 767Q495 865 562.0 915.0Q629 965 705 965Q798 965 849.0 913.0Q900 861 900 766Q900 687 866.5 647.5Q833 608 780.0 608.0Q727 608 698.5 637.0Q670 666 670 718V753Q669 786 654.5 802.0Q640 818 606 818Q566 818 529.5 786.5Q493 755 470.0 691.0Q447 627 447 528V149Q447 122 458.0 109.0Q469 96 498 91L586 78Q608 75 619.0 65.0Q630 55 630 38Q630 20 617.0 10.0Q604 0 579 0H134Q108 0 96.0 10.0Q84 20 84 37Q84 51 92.5 60.5Q101 70 120 76L163 86Q182 92 191.5 105.5Q201 119 201 148V744Q201 768 193.0 778.5Q185 789 168 792L108 795Q90 799 82.5 807.0Q75 815 75 828Q75 842 84.5 851.5Q94 861 118 870L291 932Q335 948 356.0 953.5Q377 959 389 959Q409 959 419.5 945.5Q430 932 433 901Z"/><path transform="translate(132.57 26.00) scale(0.00950 -0.00950)" d="M593 965Q744 965 858.5 902.0Q973 839 1037.5 727.0Q1102 615 1102 469Q1102 328 1036.0 216.5Q970 105 854.0 40.5Q738 -24 585 -24Q434 -24 320.0 39.5Q206 103 141.5 215.0Q77 327 77 472Q77 615 142.5 726.0Q208 837 324.0 901.0Q440 965 593 965ZM664 71Q740 82 786.5 136.5Q833 191 847.5 284.5Q862 378 839 508Q817 637 770.0 722.0Q723 807 657.5 844.5Q592 882 514 870Q439 858 392.0 804.0Q345 750 331.0 656.5Q317 563 339 433Q361 304 408.0 219.0Q455 134 520.5 96.5Q586 59 664 71Z"/><path transform="translate(143.77 26.00) scale(0.00950 -0.00950)" d="M433 901 443 741Q448 754 453 767Q495 865 562.0 915.0Q629 965 705 965Q798 965 849.0 913.0Q900 861 900 766Q900 687 866.5 647.5Q833 608 780.0 608.0Q727 608 698.5 637.0Q670 666 670 718V753Q669 786 654.5 802.0Q640 818 606 818Q566 818 529.5 786.5Q493 755 470.0 691.0Q447 627 447 528V149Q447 122 458.0 109.0Q469 96 498 91L586 78Q608 75 619.0 65.0Q630 55 630 38Q630 20 617.0 10.0Q604 0 579 0H134Q108 0 96.0 10.0Q84 20 84 37Q84 51 92.5 60.5Q101 70 120 76L163 86Q182 92 191.5 105.5Q201 119 201 148V744Q201 768 193.0 778.5Q185 789 168 792L108 795Q90 799 82.5 807.0Q75 815 75 828Q75 842 84.5 851.5Q94 861 118 870L291 932Q335 948 356.0 953.5Q377 959 389 959Q409 959 419.5 945.5Q430 932 433 901Z"/><path transform="translate(152.61 26.00) scale(0.00950 -0.00950)" d="M593 965Q744 965 858.5 902.0Q973 839 1037.5 727.0Q1102 615 1102 469Q1102 328 1036.0 216.5Q970 105 854.0 40.5Q738 -24 585 -24Q434 -24 320.0 39.5Q206 103 141.5 215.0Q77 327 77 472Q77 615 142.5 726.0Q208 837 324.0 901.0Q440 965 593 965ZM664 71Q740 82 786.5 136.5Q833 191 847.5 284.5Q862 378 839 508Q817 637 770.0 722.0Q723 807 657.5 844.5Q592 882 514 870Q439 858 392.0 804.0Q345 750 331.0 656.5Q317 563 339 433Q361 304 408.0 219.0Q455 134 520.5 96.5Q586 59 664 71Z"/></g><circle cx="167.41" cy="23.6" r="2.4" fill="#E2725B"/></svg></a></div>
   </div>
 </footer>
 
