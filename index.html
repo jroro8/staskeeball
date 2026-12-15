@@ -61,14 +61,10 @@
   .hero{background:radial-gradient(circle at 80% 20%,#3b1f8a 0,var(--night) 60%);color:#fff;overflow:hidden;position:relative}
   .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:88px}
   @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}}
-  .tag{display:inline-block;background:var(--teal);color:var(--night);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
   .hero h1{font-size:clamp(44px,8vw,88px);margin:18px 0 14px}
   .hero h1 .y{color:var(--yellow)}
   .hero h1 .p{color:var(--pink)}
   .hero p.lede{font-size:19px;max-width:520px;opacity:.9}
-  .facts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
-  .fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px}
-  .fact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--yellow)}
   .btns{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-block;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:16px;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
@@ -93,29 +89,10 @@
   h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
   .sub{color:var(--muted);font-size:18px;max-width:620px;margin-bottom:40px}
 
-  /* cards */
-  .grid{display:grid;gap:20px}
-  .g2{grid-template-columns:repeat(2,1fr)}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
-  .card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
-  .price{font-family:Bungee;font-size:56px;line-height:1}
-  .card h3{font-size:20px;margin:10px 0 6px}
-  .card p{color:var(--muted)}
-  .card.hot{background:var(--yellow)}
-  .card.hot p{color:var(--ink)}
-  .tier-label{font-family:Bungee;font-size:14px;letter-spacing:.06em;color:var(--pink)}
 
   .band{background:var(--ink);color:#fff}
   .band .sub{color:#c9c3ef}
-  .band .card{background:#231a55;border-color:var(--yellow);box-shadow:8px 8px 0 var(--yellow);color:#fff}
-  .band .card p{color:#d8d3f5}
-  .band .card h3{font-family:Bungee;font-size:26px;color:var(--yellow)}
 
-  .where{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
-  @media(max-width:760px){.where{grid-template-columns:1fr}}
-  .map{border:3px solid var(--ink);border-radius:22px;overflow:hidden;min-height:300px;box-shadow:8px 8px 0 var(--ink)}
-  .map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
 
   .cta{background:var(--pink);color:#fff;text-align:center}
   .cta h2{color:#fff}
@@ -127,6 +104,37 @@
   .credit{flex-basis:100%;display:flex;justify-content:center;padding-top:22px;margin-top:4px;border-top:1px solid rgba(255,255,255,.12)}
   .credit a{display:inline-block;line-height:0;opacity:.85;transition:opacity .15s}
   .credit a:hover{opacity:1}
+
+  .hero h1{margin-top:0}
+  .when{font-weight:800;font-size:17px;margin:26px 0 30px;color:var(--yellow)}
+
+  .board{list-style:none;max-width:640px;margin:0 0 40px;border-top:3px solid var(--ink)}
+  .board li{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid rgba(27,19,64,.18)}
+  .board .what{font-size:22px;font-weight:800}
+  .board .dots{flex:1;border-bottom:3px dotted rgba(27,19,64,.3);transform:translateY(-6px)}
+  .board .amt{font-family:Bungee;font-size:44px;color:var(--pink);line-height:1}
+
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 44px;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+  .tiers>div{padding:30px 24px 30px 0}
+  .tiers>div+div{padding-left:28px;border-left:1px solid rgba(255,255,255,.2)}
+  .tiers .lvl{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--teal);margin-bottom:8px}
+  .tiers .num{font-family:Bungee;font-size:clamp(40px,6vw,64px);color:var(--yellow);line-height:1}
+  @media(max-width:640px){.tiers{grid-template-columns:1fr}.tiers>div+div{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.2)}}
+
+  .orgs{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .orgs h3{font-size:28px;color:var(--pink);margin-bottom:12px;padding-top:18px;border-top:3px solid var(--ink)}
+  .orgs p{font-size:17px;margin-bottom:12px;max-width:440px}
+  .orgs a{font-weight:800}
+  @media(max-width:760px){.orgs{grid-template-columns:1fr;gap:36px}}
+
+  .where{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .where .big{font-size:22px;font-weight:800;margin:8px 0 18px}
+  .where .addr{font-size:17px;margin-bottom:26px}
+  .where .q{margin-top:24px;color:var(--muted)}
+  .where .q a{font-weight:800;color:var(--ink)}
+  .map{border-radius:18px;overflow:hidden;min-height:340px}
+  .map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+  @media(max-width:760px){.where{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -146,14 +154,9 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="tag">Charity fundraiser · St. Augustine</span>
       <h1 class="display">Roll for a <span class="y">cause</span>. Score for <span class="p">kids</span>.</h1>
       <p class="lede">Grab a partner and hit the lanes for a Skee-Ball fundraiser supporting Kids Bridge and Project Chance.</p>
-      <div class="facts">
-        <div class="fact"><b>When</b>Sun, Jan 17, 2027</div>
-        <div class="fact"><b>Time</b>Noon – 2:00 p.m.</div>
-        <div class="fact"><b>Where</b>Anastasia Island's Arcade Museum</div>
-      </div>
+      <p class="when">Sun, Jan 17, 2027 &middot; Noon&ndash;2 p.m. &middot; Anastasia Island&rsquo;s Arcade Museum</p>
       <div class="btns">
         <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
         <a class="btn sec" href="#sponsor">Become a sponsor</a>
@@ -173,22 +176,12 @@
 <section id="tickets">
   <div class="wrap">
     <h2 class="display">Get in the game</h2>
-    <p class="sub">Play solo or bring a teammate. Your registration is confirmed once payment goes through on the Kids Bridge site.</p>
-    <div class="grid g2">
-      <div class="card">
-        <div class="price">$35</div>
-        <h3>Individual player</h3>
-        <p>One player, all the rolls you can handle, all for a good cause.</p>
-      </div>
-      <div class="card hot">
-        <div class="price">$70</div>
-        <h3>Team of two</h3>
-        <p>Grab your best roller and play as a team.</p>
-      </div>
-    </div>
-    <div class="btns" style="margin-top:36px">
-      <a class="btn dark" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register now at kids-bridge.org →</a>
-    </div>
+    <p class="sub">Play solo or bring a teammate. Your spot is confirmed once payment goes through on the Kids Bridge site.</p>
+    <ul class="board">
+      <li><span class="what">Individual player</span><span class="dots"></span><span class="amt">$35</span></li>
+      <li><span class="what">Team of two</span><span class="dots"></span><span class="amt">$70</span></li>
+    </ul>
+    <a class="btn dark" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register at kids-bridge.org &rarr;</a>
   </div>
 </section>
 
@@ -196,43 +189,27 @@
   <div class="wrap">
     <h2 class="display">Sponsor the fun</h2>
     <p class="sub">Local businesses and supporters can back the event at three levels.</p>
-    <div class="grid g3">
-      <div class="card">
-        <div class="tier-label">Champion</div>
-        <h3>$300</h3>
-        <p>Our top sponsorship level.</p>
-      </div>
-      <div class="card">
-        <div class="tier-label">All-Star</div>
-        <h3>$150</h3>
-        <p>A big boost for both organizations.</p>
-      </div>
-      <div class="card">
-        <div class="tier-label">Fan</div>
-        <h3>$50</h3>
-        <p>Every roll counts.</p>
-      </div>
+    <div class="tiers">
+      <div><span class="lvl">Champion</span><span class="num">$300</span></div>
+      <div><span class="lvl">All-Star</span><span class="num">$150</span></div>
+      <div><span class="lvl">Fan</span><span class="num">$50</span></div>
     </div>
-    <div class="btns" style="margin-top:36px">
-      <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Sign up as a sponsor →</a>
-    </div>
+    <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Sign up as a sponsor &rarr;</a>
   </div>
 </section>
 
 <section id="cause">
   <div class="wrap">
     <h2 class="display">Where your money goes</h2>
-    <p class="sub">Every ticket and sponsorship supports two St. Augustine-area organizations doing big things for kids.</p>
-    <div class="grid g2">
-      <div class="card">
-        <div class="tier-label">Kids Bridge</div>
-        <h3>A safe place for families</h3>
-        <p>Kids Bridge is a 501(c)(3) nonprofit that gives children and families going through hard times a safe, supportive environment. Programs are offered on a sliding fee scale, and some are free.</p>
-        <p style="margin-top:14px"><a href="https://www.kids-bridge.org" target="_blank" rel="noopener"><b>kids-bridge.org</b></a></p>
+    <p class="sub">Every ticket and sponsorship supports two organizations doing big things for kids.</p>
+    <div class="orgs">
+      <div>
+        <h3 class="display">Kids Bridge</h3>
+        <p>Kids Bridge is a 501(c)(3) nonprofit that gives children and families going through hard times a safe, supportive place to land. Programs run on a sliding fee scale, and some are free.</p>
+        <p><a href="https://www.kids-bridge.org" target="_blank" rel="noopener">kids-bridge.org</a></p>
       </div>
-      <div class="card">
-        <div class="tier-label">Project Chance</div>
-        <h3>Service dogs for kids</h3>
+      <div>
+        <h3 class="display">Project Chance</h3>
         <p>Project Chance trains service dogs for children with autism and other developmental disabilities.</p>
       </div>
     </div>
@@ -240,23 +217,16 @@
 </section>
 
 <section id="where" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="display">See you on the lanes</h2>
-    <p class="sub">Sunday, January 17, 2027 · Noon – 2:00 p.m.</p>
-    <div class="where">
-      <div class="card">
-        <div class="tier-label">The venue</div>
-        <h3>Anastasia Island's Arcade Museum</h3>
-        <p>311 Anastasia Blvd<br>St. Augustine, FL 32080</p>
-        <div class="btns" style="margin-top:22px">
-          <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Anastasia+Island%27s+Arcade+Museum+311+Anastasia+Blvd+St.+Augustine+FL" target="_blank" rel="noopener">Get directions</a>
-        </div>
-        <div class="tier-label" style="margin-top:30px">Questions?</div>
-        <p>Call Kids Bridge at <a href="tel:+19048248810"><b>(904) 824-8810</b></a></p>
-      </div>
-      <div class="map">
-        <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&output=embed"></iframe>
-      </div>
+  <div class="wrap where">
+    <div>
+      <h2 class="display">See you on the lanes</h2>
+      <p class="big">Sunday, January 17, 2027<br>Noon &ndash; 2:00 p.m.</p>
+      <p class="addr"><strong>Anastasia Island&rsquo;s Arcade Museum</strong><br>311 Anastasia Blvd<br>St. Augustine, FL 32080</p>
+      <a class="btn dark" href="https://www.google.com/maps/search/?api=1&amp;query=Anastasia+Island%27s+Arcade+Museum+311+Anastasia+Blvd+St.+Augustine+FL" target="_blank" rel="noopener">Get directions</a>
+      <p class="q">Questions? Call Kids Bridge at <a href="tel:+19048248810">(904) 824-8810</a>.</p>
+    </div>
+    <div class="map">
+      <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&amp;output=embed"></iframe>
     </div>
   </div>
 </section>
