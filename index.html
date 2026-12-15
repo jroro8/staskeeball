@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skee-Ball for a Cause | Kids Bridge + Project Chance | Jan 17, 2027</title>
+<meta name="description" content="Roll for a cause! A Skee-Ball fundraiser for Kids Bridge and Project Chance on Sunday, January 17, 2027, noon–2 p.m. at Anastasia Island's Arcade Museum in St. Augustine, FL.">
+<meta property="og:title" content="Skee-Ball for a Cause · St. Augustine · Jan 17, 2027">
+<meta property="og:description" content="Play Skee-Ball to support Kids Bridge and Project Chance. $35 per player, $70 per team of two.">
+<meta property="og:url" content="https://staskeeball.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "Skee-Ball for a Cause",
+  "startDate": "2027-01-17T12:00:00-05:00",
+  "endDate": "2027-01-17T14:00:00-05:00",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "location": {
+    "@type": "Place",
+    "name": "Anastasia Island's Arcade Museum",
+    "address": {"@type": "PostalAddress", "streetAddress": "311 Anastasia Blvd", "addressLocality": "St. Augustine", "addressRegion": "FL", "postalCode": "32080", "addressCountry": "US"}
+  },
+  "description": "A Skee-Ball fundraiser supporting Kids Bridge and Project Chance.",
+  "organizer": [
+    {"@type": "Organization", "name": "Kids Bridge", "url": "https://www.kids-bridge.org"},
+    {"@type": "Organization", "name": "Project Chance"}
+  ],
+  "offers": [
+    {"@type": "Offer", "name": "Individual player", "price": "35", "priceCurrency": "USD", "url": "https://www.kids-bridge.org/news--events.html"},
+    {"@type": "Offer", "name": "Team of two", "price": "70", "priceCurrency": "USD", "url": "https://www.kids-bridge.org/news--events.html"}
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#1b1340; --night:#120c2e; --pink:#ff3d8b; --yellow:#ffd23f; --teal:#1fd1c1; --cream:#fff8ec; --muted:#6b6590;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .display{font-family:Bungee,Impact,sans-serif;letter-spacing:.01em;line-height:1.02}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(18,12,46,.92);backdrop-filter:blur(8px);color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .logo{font-family:Bungee;font-size:18px;text-decoration:none}
+  nav .logo span{color:var(--yellow)}
+  nav ul{display:flex;gap:22px;list-style:none;font-weight:600;font-size:14px}
+  nav ul a{text-decoration:none;opacity:.85}
+  nav ul a:hover{opacity:1;color:var(--yellow)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* hero */
+  .hero{background:radial-gradient(circle at 80% 20%,#3b1f8a 0,var(--night) 60%);color:#fff;overflow:hidden;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:88px}
+  @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}}
+  .tag{display:inline-block;background:var(--teal);color:var(--night);font-weight:800;font-size:13px;padding:6px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+  .hero h1{font-size:clamp(44px,8vw,88px);margin:18px 0 14px}
+  .hero h1 .y{color:var(--yellow)}
+  .hero h1 .p{color:var(--pink)}
+  .hero p.lede{font-size:19px;max-width:520px;opacity:.9}
+  .facts{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+  .fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px}
+  .fact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--yellow)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-block;font-weight:800;text-decoration:none;padding:15px 26px;border-radius:999px;font-size:16px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.pri{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b8195c}
+  .btn.sec{background:transparent;color:#fff;border:2px solid #fff}
+  .btn.dark{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}
+
+  /* skee-ball target art */
+  .target{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:0 auto}
+  .ring{position:absolute;border-radius:50%;display:flex;align-items:flex-start;justify-content:center;font-family:Bungee;color:var(--night);padding-top:6%}
+  .r1{inset:0;background:var(--teal)}
+  .r2{inset:12%;background:var(--yellow)}
+  .r3{inset:24%;background:var(--pink);color:#fff}
+  .r4{inset:36%;background:#fff}
+  .r5{inset:44%;background:var(--night);color:var(--yellow);align-items:center;padding:0;font-size:22px}
+  .ring span{font-size:clamp(14px,2.4vw,20px)}
+  .ball{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#d9d4f5 40%,#8c84c4);bottom:-4%;left:-2%;animation:roll 3.2s ease-in-out infinite;box-shadow:0 8px 18px rgba(0,0,0,.4)}
+  @keyframes roll{0%{transform:translate(0,0)}55%{transform:translate(260%,-420%)}70%,100%{transform:translate(260%,-420%) scale(.0);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.ball{animation:none}}
+
+  section{padding:84px 0}
+  h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+  .sub{color:var(--muted);font-size:18px;max-width:620px;margin-bottom:40px}
+
+  /* cards */
+  .grid{display:grid;gap:20px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.g2,.g3{grid-template-columns:1fr}}
+  .card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:30px;box-shadow:8px 8px 0 var(--ink)}
+  .price{font-family:Bungee;font-size:56px;line-height:1}
+  .card h3{font-size:20px;margin:10px 0 6px}
+  .card p{color:var(--muted)}
+  .card.hot{background:var(--yellow)}
+  .card.hot p{color:var(--ink)}
+  .tier-label{font-family:Bungee;font-size:14px;letter-spacing:.06em;color:var(--pink)}
+
+  .band{background:var(--ink);color:#fff}
+  .band .sub{color:#c9c3ef}
+  .band .card{background:#231a55;border-color:var(--yellow);box-shadow:8px 8px 0 var(--yellow);color:#fff}
+  .band .card p{color:#d8d3f5}
+  .band .card h3{font-family:Bungee;font-size:26px;color:var(--yellow)}
+
+  .where{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+  @media(max-width:760px){.where{grid-template-columns:1fr}}
+  .map{border:3px solid var(--ink);border-radius:22px;overflow:hidden;min-height:300px;box-shadow:8px 8px 0 var(--ink)}
+  .map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+
+  .cta{background:var(--pink);color:#fff;text-align:center}
+  .cta h2{color:#fff}
+  .cta p{font-size:19px;opacity:.95;margin-bottom:28px}
+
+  footer{background:var(--night);color:#bdb6e6;padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">STA <span>SKEE-BALL</span></a>
+    <ul>
+      <li><a href="#tickets">Tickets</a></li>
+      <li><a href="#sponsor">Sponsor</a></li>
+      <li><a href="#cause">The cause</a></li>
+      <li><a href="#where">Where</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tag">Charity fundraiser · St. Augustine</span>
+      <h1 class="display">Roll for a <span class="y">cause</span>. Score for <span class="p">kids</span>.</h1>
+      <p class="lede">Grab a partner and hit the lanes for a Skee-Ball fundraiser supporting Kids Bridge and Project Chance.</p>
+      <div class="facts">
+        <div class="fact"><b>When</b>Sun, Jan 17, 2027</div>
+        <div class="fact"><b>Time</b>Noon – 2:00 p.m.</div>
+        <div class="fact"><b>Where</b>Anastasia Island's Arcade Museum</div>
+      </div>
+      <div class="btns">
+        <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
+        <a class="btn sec" href="#sponsor">Become a sponsor</a>
+      </div>
+    </div>
+    <div class="target" aria-hidden="true">
+      <div class="ring r1"><span>10</span></div>
+      <div class="ring r2"><span>20</span></div>
+      <div class="ring r3"><span>30</span></div>
+      <div class="ring r4"><span>40</span></div>
+      <div class="ring r5">100</div>
+      <div class="ball"></div>
+    </div>
+  </div>
+</header>
+
+<section id="tickets">
+  <div class="wrap">
+    <h2 class="display">Get in the game</h2>
+    <p class="sub">Play solo or bring a teammate. Your registration is confirmed once payment goes through on the Kids Bridge site.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="price">$35</div>
+        <h3>Individual player</h3>
+        <p>One player, all the rolls you can handle, all for a good cause.</p>
+      </div>
+      <div class="card hot">
+        <div class="price">$70</div>
+        <h3>Team of two</h3>
+        <p>Grab your best roller and play as a team.</p>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:36px">
+      <a class="btn dark" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register now at kids-bridge.org →</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sponsor">
+  <div class="wrap">
+    <h2 class="display">Sponsor the fun</h2>
+    <p class="sub">Local businesses and supporters can back the event at three levels.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="tier-label">Champion</div>
+        <h3>$300</h3>
+        <p>Our top sponsorship level.</p>
+      </div>
+      <div class="card">
+        <div class="tier-label">All-Star</div>
+        <h3>$150</h3>
+        <p>A big boost for both organizations.</p>
+      </div>
+      <div class="card">
+        <div class="tier-label">Fan</div>
+        <h3>$50</h3>
+        <p>Every roll counts.</p>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:36px">
+      <a class="btn pri" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Sign up as a sponsor →</a>
+    </div>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <h2 class="display">Where your money goes</h2>
+    <p class="sub">Every ticket and sponsorship supports two St. Augustine-area organizations doing big things for kids.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="tier-label">Kids Bridge</div>
+        <h3>A safe place for families</h3>
+        <p>Kids Bridge is a 501(c)(3) nonprofit that gives children and families going through hard times a safe, supportive environment. Programs are offered on a sliding fee scale, and some are free.</p>
+        <p style="margin-top:14px"><a href="https://www.kids-bridge.org" target="_blank" rel="noopener"><b>kids-bridge.org</b></a></p>
+      </div>
+      <div class="card">
+        <div class="tier-label">Project Chance</div>
+        <h3>Service dogs for kids</h3>
+        <p>Project Chance trains service dogs for children with autism and other developmental disabilities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="where" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="display">See you on the lanes</h2>
+    <p class="sub">Sunday, January 17, 2027 · Noon – 2:00 p.m.</p>
+    <div class="where">
+      <div class="card">
+        <div class="tier-label">The venue</div>
+        <h3>Anastasia Island's Arcade Museum</h3>
+        <p>311 Anastasia Blvd<br>St. Augustine, FL 32080</p>
+        <div class="btns" style="margin-top:22px">
+          <a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Anastasia+Island%27s+Arcade+Museum+311+Anastasia+Blvd+St.+Augustine+FL" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div class="tier-label" style="margin-top:30px">Questions?</div>
+        <p>Call Kids Bridge at <a href="tel:+19048248810"><b>(904) 824-8810</b></a></p>
+      </div>
+      <div class="map">
+        <iframe title="Map to Anastasia Island's Arcade Museum" loading="lazy" src="https://www.google.com/maps?q=311+Anastasia+Blvd,+St.+Augustine,+FL+32080&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="display">Ready to roll?</h2>
+    <p>Sign up solo or as a team of two, and help Kids Bridge and Project Chance keep doing good.</p>
+    <a class="btn dark" href="https://www.kids-bridge.org/news--events.html" target="_blank" rel="noopener">Register to play</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Presented by <b style="color:#fff">Kids Bridge</b> &amp; <b style="color:#fff">Project Chance</b><br>Kids Bridge · 238 San Marco Ave, St. Augustine, FL 32084</div>
+    <div><a href="tel:+19048248810">(904) 824-8810</a> · <a href="https://www.kids-bridge.org" target="_blank" rel="noopener">kids-bridge.org</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
